@@ -1,6 +1,7 @@
 package com.example.servicios_medicos.modelo
 
 import com.example.servicios_medicos.Data.dataConfigDoctoraRespuestaJM
+import com.example.servicios_medicos.Data.dataGuardarCedulaFirmaJM
 import com.example.servicios_medicos.Data.dataOperacionDoctoraJM
 import com.example.servicios_medicos.Data.dataPreferenciasDoctoraJM
 import com.example.servicios_medicos.network.ApiConfigDoctoraJM
@@ -29,5 +30,17 @@ class clsConfigDoctoraModeloJM {
             avisosCampanias = avisosCampanias
         )
         return api.guardarPreferencias("Bearer $token", datos)
+    }
+
+    fun guardarCedulaFirma(
+        token: String,
+        cedula: String,
+        firmaDigital: String
+    ): Call<dataOperacionDoctoraJM> {
+        val datos = dataGuardarCedulaFirmaJM(
+            cedula = cedula,
+            firmaDigital = firmaDigital
+        )
+        return api.guardarCedulaFirma("Bearer $token", datos)
     }
 }

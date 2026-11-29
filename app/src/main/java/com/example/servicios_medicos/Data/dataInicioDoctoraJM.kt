@@ -6,6 +6,7 @@ data class DoctoraPerfilJM(
     @SerializedName("nombre_completo")
     val nombreCompleto: String? = null,
     val cedula: String? = null,
+    val firma: String? = null,
     val correo: String? = null
 )
 

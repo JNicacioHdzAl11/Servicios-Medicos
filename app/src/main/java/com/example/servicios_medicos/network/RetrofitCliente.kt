@@ -1,4 +1,3 @@
-
 package com.example.servicios_medicos.network
 
 import retrofit2.Retrofit
@@ -23,18 +22,15 @@ object RetrofitCliente {
     val apiExpediente: ApiServiceExpediente =
         retrofit.create(ApiServiceExpediente::class.java)
 
-
-
     val apiCampanias: ApiCampania =
         retrofit.create(ApiCampania::class.java)
 
     val apiServiceExpedienteJM: ApiServiceExpedienteJM =
         retrofit.create(ApiServiceExpedienteJM::class.java)
 
-
-//nuevo<<<<!!!o!!!>>>>>
-//nuevo<<<<!!!o!!!>>>>>
     val apiDoctoraJM: ApiDoctoraJM =
         retrofit.create(ApiDoctoraJM::class.java)
 
+    val apiConfiguracionC: ApiConfiguracionC =
+        retrofit.create(ApiConfiguracionC::class.java)
 }

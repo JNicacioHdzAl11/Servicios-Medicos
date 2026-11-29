@@ -2,6 +2,7 @@ package com.example.servicios_medicos.vista
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import android.widget.CompoundButton
@@ -24,6 +25,8 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
     private lateinit var presentador: clsConfigDoctoraPresentadorJM
     private lateinit var txtCorreoDoctora: TextView
     private lateinit var txtCedulaFirma: TextView
+    private lateinit var txtSubtituloModoOscuro: TextView
+    private lateinit var txtSubtituloAvisosUrgencias: TextView
     private lateinit var modoOscuro: MaterialSwitch
     private lateinit var avisosUrgencias: MaterialSwitch
     private lateinit var contenedor: View
@@ -63,6 +66,8 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
 
         txtCorreoDoctora = findViewById(R.id.tvCorreoInstitucionalSubtitulo)
         txtCedulaFirma = findViewById(R.id.tvCedulaFirma)
+        txtSubtituloModoOscuro = findViewById(R.id.tvModoOscuroSubtitulo)
+        txtSubtituloAvisosUrgencias = findViewById(R.id.tvAvisosUrgenciasSubtitulo)
         modoOscuro = findViewById(R.id.swModoOscuro)
         avisosUrgencias = findViewById(R.id.swAvisosUrgencias)
         contenedor = findViewById(R.id.contenedorAjustesJM)
@@ -72,16 +77,19 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
 
         cedulaActual = prefs.getString("cedula_profesional", "").orEmpty()
         firmaActual = prefs.getString("firma_digital", "").orEmpty()
-        val modoOscuroInicial = prefs.getBoolean("modo_oscuro", false)
+        val modoOscuroInicial = obtenerModoOscuroActual()
 
         txtCorreoDoctora.text = intent.getStringExtra("correo") ?: "Sin correo registrado"
         actualizarTextoCedulaFirma()
+
         actualizandoVista = true
         modoOscuro.isChecked = modoOscuroInicial
+        avisosUrgencias.isChecked = false
         actualizandoVista = false
-        findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (modoOscuroInicial) "Activado" else "Desactivado"
-        findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = "Consultando..."
-        modoOscuro.isEnabled = false
+
+        txtSubtituloModoOscuro.text = if (modoOscuroInicial) "Activado" else "Desactivado"
+        txtSubtituloAvisosUrgencias.text = "Consultando..."
+        modoOscuro.isEnabled = true
         avisosUrgencias.isEnabled = false
 
         configurarListeners()
@@ -105,6 +113,18 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
             refrescarCedulaFirma()
             presentador.cargarConfiguracion(token)
         }
+    }
+
+    private fun obtenerModoOscuroActual(): Boolean {
+        if (prefs.contains("modo_oscuro")) {
+            return prefs.getBoolean("modo_oscuro", false)
+        }
+        val modoActual = AppCompatDelegate.getDefaultNightMode()
+        if (modoActual == AppCompatDelegate.MODE_NIGHT_YES) return true
+        if (modoActual == AppCompatDelegate.MODE_NIGHT_NO) return false
+
+        val uiModeNight = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return uiModeNight == Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun configurarListeners() {
@@ -178,9 +198,9 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
 
         modoOscuro.setOnCheckedChangeListener(object : CompoundButton.OnCheckedChangeListener {
             override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
-                if (actualizandoVista || !configuracionCargada) return
+                if (actualizandoVista) return
                 prefs.edit().putBoolean("modo_oscuro", isChecked).apply()
-                findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (isChecked) "Activado" else "Desactivado"
+                txtSubtituloModoOscuro.text = if (isChecked) "Activado" else "Desactivado"
                 aplicarModoOscuro(isChecked)
             }
         })
@@ -243,7 +263,7 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
 
     fun mostrarConfiguracion(datos: dataPerfilConfigDoctoraJM) {
         val correo = datos.correo.orEmpty()
-        val modoOscuroActivo = prefs.getBoolean("modo_oscuro", false)
+        val modoOscuroActivo = obtenerModoOscuroActual()
         val recordatoriosActivos = datos.recordatoriosCitas ?: true
         avisosCampaniasActual = datos.avisosCampanias ?: false
 
@@ -265,12 +285,12 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
         modoOscuro.isChecked = oscuro
         avisosUrgencias.isChecked = recordatorios
         actualizandoVista = false
-        findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (oscuro) "Activado" else "Desactivado"
-        findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = if (recordatorios) "Activados" else "Desactivados"
+        txtSubtituloModoOscuro.text = if (oscuro) "Activado" else "Desactivado"
+        txtSubtituloAvisosUrgencias.text = if (recordatorios) "Activados" else "Desactivados"
     }
 
     fun mostrarCargando(cargando: Boolean) {
-        modoOscuro.isEnabled = !cargando && configuracionCargada
+        modoOscuro.isEnabled = !cargando
         avisosUrgencias.isEnabled = !cargando && configuracionCargada
     }
 
@@ -285,9 +305,8 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
     }
 
     fun mostrarError(mensaje: String) {
-        if (::txtCedulaFirma.isInitialized && !configuracionCargada) {
-            findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = "No disponible"
-            findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = "No disponible"
+        if (::txtSubtituloAvisosUrgencias.isInitialized && !configuracionCargada) {
+            txtSubtituloAvisosUrgencias.text = "No disponible"
         }
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }

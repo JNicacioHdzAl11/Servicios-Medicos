@@ -59,7 +59,7 @@ class clsInicioDoctoraModeloJM {
         if (nombre.isEmpty()) {
             return "Buenos días, Doctora"
         }
-        return "Buenos días, $nombre"
+        return "Buenos días,Dra $nombre"
     }
 
     fun formatearCedula(cedula: String): String {

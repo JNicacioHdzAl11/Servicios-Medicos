@@ -42,11 +42,11 @@ class CedulaFirmaDoctoraFragmentJM : Fragment() {
         firma = view.findViewById(R.id.etDialogFirma)
         boton = view.findViewById(R.id.btnGuardarCedulaFirma)
 
-        token = requireActivity().intent
-            .getStringExtra("token").orEmpty()
+        token = arguments?.getString("token")
+            ?: requireActivity().intent.getStringExtra("token").orEmpty()
 
         presentador = clsCedulaFirmaDoctoraPresentadorJM(this, requireContext())
-        presentador.cargarDatos()
+        presentador.cargarDatos(token)
 
         configurarListeners(view)
     }

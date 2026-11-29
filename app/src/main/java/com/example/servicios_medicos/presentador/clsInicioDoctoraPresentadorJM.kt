@@ -2,6 +2,7 @@ package com.example.servicios_medicos.presentador
 
 import android.content.Context
 import com.example.servicios_medicos.Data.ConsultaEsperaDoctoraJM
+import com.example.servicios_medicos.Data.ProximaConsultaDoctoraJM
 import com.example.servicios_medicos.Data.dataInicioDoctoraJM
 import com.example.servicios_medicos.modelo.clsInicioDoctoraModeloJM
 import com.example.servicios_medicos.vista.InicioDoctoraFragmentJM
@@ -20,6 +21,7 @@ class clsInicioDoctoraPresentadorJM(
     )
     private var token = ""
     private var listaEsperaRestante: MutableList<ConsultaEsperaDoctoraJM> = mutableListOf()
+    private var listaProximas: MutableList<ProximaConsultaDoctoraJM> = mutableListOf()
     private var citasHoyActual: Int = 0
     private var atendidasHoyActual: Int = 0
 
@@ -93,6 +95,9 @@ class clsInicioDoctoraPresentadorJM(
                     return@launch
                 }
                 if (ok) {
+                    listaEsperaRestante.removeAt(0)
+                    atendidasHoyActual += 1
+                    renderizarEstadoActual()
                     cargarInicioDoctora()
                 } else {
                     vista.mostrarError("No se pudo actualizar el estado de la cita a Completada.")
@@ -111,10 +116,19 @@ class clsInicioDoctoraPresentadorJM(
         val cedulaLocal = prefs.getString("cedula_profesional", "").orEmpty()
         val doctora = contenido.doctora
         if (doctora != null) {
-            val nombre = doctora.nombreCompleto.orEmpty()
+            val nombreCompleto = doctora.nombreCompleto.orEmpty().trim()
+            val saludoBase = modelo.armarSaludo(nombreCompleto).trim()
+            val saludoFinal = if (
+                nombreCompleto.isNotBlank() &&
+                !saludoBase.contains(nombreCompleto, ignoreCase = true)
+            ) {
+                "Buenos días, $nombreCompleto"
+            } else {
+                saludoBase
+            }
             val cedula = doctora.cedula.orEmpty().ifBlank { cedulaLocal }
             vista.mostrarEncabezadoDoctora(
-                modelo.armarSaludo(nombre),
+                saludoFinal,
                 modelo.formatearCedula(cedula),
                 modelo.obtenerFechaHoy()
             )
@@ -130,6 +144,7 @@ class clsInicioDoctoraPresentadorJM(
         citasHoyActual = resumen?.citasHoy ?: 0
         atendidasHoyActual = resumen?.atendidasHoy ?: 0
         listaEsperaRestante = contenido.consultasEnEspera.toMutableList()
+        listaProximas = contenido.proximasConsultas.toMutableList()
 
         renderizarEstadoActual()
     }
@@ -142,6 +157,9 @@ class clsInicioDoctoraPresentadorJM(
 
         if (listaEsperaRestante.isNotEmpty()) {
             val actual = listaEsperaRestante[0]
+            val nombreEspera = actual.nombreAlumno.trim().ifEmpty {
+                actual.matricula.trim().ifEmpty { "Paciente en espera" }
+            }
             val signosLista = listOfNotNull(
                 actual.presion?.takeIf { it.isNotBlank() }?.let { "Presión: $it" },
                 actual.temperatura?.takeIf { it.isNotBlank() }?.let { "Temp: $it" },
@@ -154,11 +172,11 @@ class clsInicioDoctoraPresentadorJM(
                 "Sin signos vitales registrados"
             }
             vista.mostrarPacienteEnEspera(
-                actual.matricula,
-                modelo.obtenerInicialesPaciente(actual.nombreAlumno),
-                actual.nombreAlumno,
-                "Fecha: " + actual.fecha + " · Hora: " + actual.hora,
-                actual.motivo,
+                actual.matricula.trim(),
+                modelo.obtenerInicialesPaciente(nombreEspera),
+                nombreEspera,
+                "Fecha: ${actual.fecha.trim()} · Hora: ${actual.hora.trim()}",
+                actual.motivo.trim(),
                 signos
             )
         } else {
@@ -172,22 +190,32 @@ class clsInicioDoctoraPresentadorJM(
             )
         }
 
-        val siguientes = if (listaEsperaRestante.size > 1) {
+        val siguientesEspera = if (listaEsperaRestante.size > 1) {
             listaEsperaRestante.drop(1)
         } else {
             emptyList()
         }
 
-        val prox1 = if (siguientes.isNotEmpty()) {
-            val p1 = siguientes[0]
-            "${p1.nombreAlumno.trim()} · ${p1.motivo.trim()} · ${p1.hora.trim()}"
+        val prox1 = if (listaProximas.isNotEmpty()) {
+            val p1 = listaProximas[0]
+            val nombre1 = p1.nombreAlumno.trim().ifEmpty { p1.matricula.trim() }
+            "$nombre1 · ${p1.motivo.trim()} · ${p1.hora.trim()}"
+        } else if (siguientesEspera.isNotEmpty()) {
+            val p1 = siguientesEspera[0]
+            val nombre1 = p1.nombreAlumno.trim().ifEmpty { p1.matricula.trim() }
+            "$nombre1 · ${p1.motivo.trim()} · ${p1.hora.trim()}"
         } else {
             "Sin próxima consulta"
         }
 
-        val prox2 = if (siguientes.size > 1) {
-            val p2 = siguientes[1]
-            "${p2.nombreAlumno.trim()} · ${p2.motivo.trim()} · ${p2.hora.trim()}"
+        val prox2 = if (listaProximas.size > 1) {
+            val p2 = listaProximas[1]
+            val nombre2 = p2.nombreAlumno.trim().ifEmpty { p2.matricula.trim() }
+            "$nombre2 · ${p2.motivo.trim()} · ${p2.hora.trim()}"
+        } else if (listaProximas.isEmpty() && siguientesEspera.size > 1) {
+            val p2 = siguientesEspera[1]
+            val nombre2 = p2.nombreAlumno.trim().ifEmpty { p2.matricula.trim() }
+            "$nombre2 · ${p2.motivo.trim()} · ${p2.hora.trim()}"
         } else {
             ""
         }

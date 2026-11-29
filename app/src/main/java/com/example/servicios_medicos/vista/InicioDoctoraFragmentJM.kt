@@ -137,14 +137,22 @@ class InicioDoctoraFragmentJM : Fragment() {
         handlerActualizacion.removeCallbacks(runnableActualizacion)
     }
 
+    fun refrescarPanelAhora() {
+        if (!isAdded || view == null || !::presentador.isInitialized) return
+        refrescoSilencioso = false
+        handlerActualizacion.removeCallbacks(runnableActualizacion)
+        presentador.cargarInicioDoctora()
+        handlerActualizacion.postDelayed(runnableActualizacion, intervaloActualizacionMs)
+    }
+
     fun mostrarFechaHoy(fecha: String) {
         txtFechaActual.text = fecha
     }
 
     fun mostrarEncabezadoDoctora(saludo: String, cedula: String, fecha: String) {
-        txtSaludoDoctora.text = saludo
-        txtCedulaDoctora.text = cedula
-        txtFechaActual.text = fecha
+        txtSaludoDoctora.text = saludo.trim()
+        txtCedulaDoctora.text = cedula.trim()
+        txtFechaActual.text = fecha.trim()
     }
 
     fun mostrarContadores(citasHoy: String, atenciones: String) {
@@ -163,31 +171,69 @@ class InicioDoctoraFragmentJM : Fragment() {
         matriculaEspera = matricula
         btnAbrirExpedienteAlumno.isEnabled = matricula.isNotBlank()
         txtInicialesPaciente.text = iniciales
-        txtNombrePaciente.text = nombre
-        txtMatriculaEdad.text = detalle
-        txtMotivoConsulta.text = motivo
-        txtSignosVitalesResumen.text = signos
+        txtNombrePaciente.text = nombre.trim()
+        txtMatriculaEdad.text = detalle.trim()
+        txtMotivoConsulta.text = motivo.trim()
+        txtSignosVitalesResumen.text = signos.trim()
     }
 
     fun mostrarProximasConsultas(prox1: String, prox2: String) {
-        val partes1 = prox1.split(" · ")
-        val nombre1 = partes1.getOrNull(0)?.trim().orEmpty()
-        txtProxima1.text = nombre1.ifEmpty { "Sin próxima consulta" }
-        txtDetalleProxima1.text = partes1.getOrNull(1)?.trim().orEmpty()
-        txtHoraProxima1.text = partes1.getOrNull(2)?.trim().orEmpty()
+        poblarTarjetaProxima(
+            texto = prox1,
+            tarjeta = cvProxima1,
+            txtNombre = txtProxima1,
+            txtDetalle = txtDetalleProxima1,
+            txtHora = txtHoraProxima1,
+            ocultarSiVacio = false
+        )
+        poblarTarjetaProxima(
+            texto = prox2,
+            tarjeta = cvProxima2,
+            txtNombre = txtProxima2,
+            txtDetalle = txtDetalleProxima2,
+            txtHora = txtHoraProxima2,
+            ocultarSiVacio = true
+        )
+    }
 
-        val partes2 = prox2.split(" · ")
-        val nombre2 = partes2.getOrNull(0)?.trim().orEmpty()
-        if (nombre2.isEmpty()) {
-            cvProxima2.visibility = View.GONE
-            txtProxima2.text = ""
-            txtDetalleProxima2.text = ""
-            txtHoraProxima2.text = ""
+    private fun poblarTarjetaProxima(
+        texto: String,
+        tarjeta: MaterialCardView,
+        txtNombre: TextView,
+        txtDetalle: TextView,
+        txtHora: TextView,
+        ocultarSiVacio: Boolean
+    ) {
+        val limpio = texto.trim()
+        if (limpio.isEmpty()) {
+            if (ocultarSiVacio) {
+                tarjeta.visibility = View.GONE
+                txtNombre.text = ""
+                txtDetalle.text = ""
+                txtHora.text = ""
+            } else {
+                tarjeta.visibility = View.VISIBLE
+                txtNombre.text = "Sin próxima consulta"
+                txtDetalle.text = ""
+                txtHora.text = ""
+            }
+            return
+        }
+
+        tarjeta.visibility = View.VISIBLE
+        val partes = limpio.split(" · ").map { it.trim() }.filter { it.isNotEmpty() }
+        if (partes.size >= 3) {
+            txtNombre.text = partes.dropLast(2).joinToString(" · ")
+            txtDetalle.text = partes[partes.size - 2]
+            txtHora.text = partes.last()
+        } else if (partes.size == 2) {
+            txtNombre.text = partes[0]
+            txtDetalle.text = partes[1]
+            txtHora.text = ""
         } else {
-            cvProxima2.visibility = View.VISIBLE
-            txtProxima2.text = nombre2
-            txtDetalleProxima2.text = partes2.getOrNull(1)?.trim().orEmpty()
-            txtHoraProxima2.text = partes2.getOrNull(2)?.trim().orEmpty()
+            txtNombre.text = limpio
+            txtDetalle.text = ""
+            txtHora.text = ""
         }
     }
 
