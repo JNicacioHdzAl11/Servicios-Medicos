@@ -5,17 +5,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.CompoundButton
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.servicios_medicos.Data.dataPerfilConfigDoctoraJM
 import com.example.servicios_medicos.R
 import com.example.servicios_medicos.presentador.clsConfigDoctoraPresentadorJM
@@ -27,6 +26,7 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
     private lateinit var txtCedulaFirma: TextView
     private lateinit var modoOscuro: MaterialSwitch
     private lateinit var avisosUrgencias: MaterialSwitch
+    private lateinit var contenedor: View
 
     private var token = ""
     private var cedulaActual = ""
@@ -61,10 +61,11 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
             return
         }
 
-        txtCorreoDoctora = findViewById(R.id.tvCorreoInstitucional)
+        txtCorreoDoctora = findViewById(R.id.tvCorreoInstitucionalSubtitulo)
         txtCedulaFirma = findViewById(R.id.tvCedulaFirma)
         modoOscuro = findViewById(R.id.swModoOscuro)
         avisosUrgencias = findViewById(R.id.swAvisosUrgencias)
+        contenedor = findViewById(R.id.contenedorAjustesJM)
         presentador = clsConfigDoctoraPresentadorJM(this)
 
         findViewById<View>(R.id.ibAjustes).visibility = View.INVISIBLE
@@ -78,17 +79,30 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
         actualizandoVista = true
         modoOscuro.isChecked = modoOscuroInicial
         actualizandoVista = false
-        findViewById<TextView>(R.id.tvModoOscuro).text = if (modoOscuroInicial) "Activado" else "Desactivado"
-        findViewById<TextView>(R.id.tvAvisosUrgencias).text = "Consultando..."
+        findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (modoOscuroInicial) "Activado" else "Desactivado"
+        findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = "Consultando..."
         modoOscuro.isEnabled = false
         avisosUrgencias.isEnabled = false
 
         configurarListeners()
+        actualizarContenedor()
+        supportFragmentManager.addOnBackStackChangedListener(
+            object : FragmentManager.OnBackStackChangedListener {
+                override fun onBackStackChanged() {
+                    actualizarContenedor()
+                    if (supportFragmentManager.backStackEntryCount == 0) {
+                        refrescarCedulaFirma()
+                        presentador.cargarConfiguracion(token)
+                    }
+                }
+            }
+        )
     }
 
     override fun onResume() {
         super.onResume()
-        if (::presentador.isInitialized) {
+        if (::presentador.isInitialized && supportFragmentManager.backStackEntryCount == 0) {
+            refrescarCedulaFirma()
             presentador.cargarConfiguracion(token)
         }
     }
@@ -98,13 +112,9 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
             override fun onClick(v: View?) {
                 when (v?.id) {
                     R.id.ibRegresar -> onBackPressedDispatcher.onBackPressed()
-                    R.id.clCorreoInstitucional -> mostrarDialogoCorreoInstitucional()
-                    R.id.clCedulaFirma -> mostrarDialogoCedulaFirma()
-                    R.id.clCambiarContrasena -> {
-                        val destino = Intent(this@ConfiguracionDoctoraActivityJM, AjustesContrasenaFragmentC::class.java)
-                        destino.putExtra("token", token)
-                        startActivity(destino)
-                    }
+                    R.id.clCorreoInstitucional -> abrirFragmento(AjustesCorreoFragmentC())
+                    R.id.clCedulaFirma -> abrirFragmento(CedulaFirmaDoctoraFragmentJM())
+                    R.id.clCambiarContrasena -> abrirFragmento(AjustesContrasenaFragmentC())
                     R.id.clModoOscuro -> {
                         if (modoOscuro.isEnabled) {
                             modoOscuro.isChecked = !modoOscuro.isChecked
@@ -115,12 +125,21 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
                             avisosUrgencias.isChecked = !avisosUrgencias.isChecked
                         }
                     }
-                    R.id.clProtocolosMedicos -> startActivity(Intent(this@ConfiguracionDoctoraActivityJM, TerminosActivityC::class.java))
-                    R.id.clPrivacidadPaciente -> startActivity(Intent(this@ConfiguracionDoctoraActivityJM, PrivacidadActivityC::class.java))
-                    R.id.clSoporteTecnico -> startActivity(Intent(this@ConfiguracionDoctoraActivityJM, PreguntasFrecuentesActivityC::class.java))
+                    R.id.clProtocolosMedicos -> startActivity(
+                        Intent(this@ConfiguracionDoctoraActivityJM, TerminosActivityC::class.java)
+                    )
+                    R.id.clPrivacidadPaciente -> startActivity(
+                        Intent(this@ConfiguracionDoctoraActivityJM, PrivacidadActivityC::class.java)
+                    )
+                    R.id.clSoporteTecnico -> startActivity(
+                        Intent(this@ConfiguracionDoctoraActivityJM, PreguntasFrecuentesActivityC::class.java)
+                    )
                     R.id.btnCerrarSesion -> cerrarSesion()
                     R.id.btnNavInicio -> {
-                        val destino = Intent(this@ConfiguracionDoctoraActivityJM, DoctoraMainActivityJM::class.java).apply {
+                        val destino = Intent(
+                            this@ConfiguracionDoctoraActivityJM,
+                            DoctoraMainActivityJM::class.java
+                        ).apply {
                             putExtra("token", token)
                             putExtra("correo", intent.getStringExtra("correo"))
                             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -129,7 +148,10 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
                         finish()
                     }
                     R.id.btnNavExpediente -> {
-                        val destino = Intent(this@ConfiguracionDoctoraActivityJM, ExpedienteMedicoAlumActivityJM::class.java).apply {
+                        val destino = Intent(
+                            this@ConfiguracionDoctoraActivityJM,
+                            ExpedienteMedicoAlumActivityJM::class.java
+                        ).apply {
                             putExtra("token", token)
                             putExtra("correo", intent.getStringExtra("correo"))
                             putExtra("matricula", "20230351")
@@ -158,7 +180,7 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
             override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
                 if (actualizandoVista || !configuracionCargada) return
                 prefs.edit().putBoolean("modo_oscuro", isChecked).apply()
-                findViewById<TextView>(R.id.tvModoOscuro).text = if (isChecked) "Activado" else "Desactivado"
+                findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (isChecked) "Activado" else "Desactivado"
                 aplicarModoOscuro(isChecked)
             }
         })
@@ -171,45 +193,27 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
         })
     }
 
-    private fun mostrarDialogoCorreoInstitucional() {
-        AlertDialog.Builder(this)
-            .setTitle("Correo institucional")
-            .setMessage(txtCorreoDoctora.text?.toString().orEmpty())
-            .setPositiveButton("Aceptar", null)
-            .show()
+    private fun abrirFragmento(fragmento: Fragment) {
+        if (supportFragmentManager.isStateSaved || supportFragmentManager.backStackEntryCount > 0) return
+        contenedor.visibility = View.VISIBLE
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.contenedorAjustesJM, fragmento)
+            .addToBackStack(null)
+            .commit()
     }
 
-    private fun mostrarDialogoCedulaFirma() {
-        val contenedor = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 8)
+    private fun actualizarContenedor() {
+        contenedor.visibility = if (supportFragmentManager.backStackEntryCount > 0) {
+            View.VISIBLE
+        } else {
+            View.GONE
         }
-        val etCedula = EditText(this).apply {
-            hint = "Cédula profesional"
-            setText(cedulaActual)
-        }
-        val etFirma = EditText(this).apply {
-            hint = "Firma digital"
-            setText(firmaActual)
-        }
-        contenedor.addView(etCedula)
-        contenedor.addView(etFirma)
+    }
 
-        AlertDialog.Builder(this)
-            .setTitle("Cédula y Firma Digital")
-            .setView(contenedor)
-            .setPositiveButton("Guardar") { _, _ ->
-                cedulaActual = etCedula.text?.toString()?.trim().orEmpty()
-                firmaActual = etFirma.text?.toString()?.trim().orEmpty()
-                prefs.edit()
-                    .putString("cedula_profesional", cedulaActual)
-                    .putString("firma_digital", firmaActual)
-                    .apply()
-                actualizarTextoCedulaFirma()
-                Toast.makeText(this, "Cédula y firma guardadas", Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
+    fun refrescarCedulaFirma() {
+        cedulaActual = prefs.getString("cedula_profesional", "").orEmpty()
+        firmaActual = prefs.getString("firma_digital", "").orEmpty()
+        actualizarTextoCedulaFirma()
     }
 
     private fun actualizarTextoCedulaFirma() {
@@ -243,11 +247,16 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
         val recordatoriosActivos = datos.recordatoriosCitas ?: true
         avisosCampaniasActual = datos.avisosCampanias ?: false
 
-        txtCorreoDoctora.text = if (correo.isBlank()) "Sin correo registrado" else correo
+        if (correo.isNotBlank()) {
+            intent.putExtra("correo", correo)
+            txtCorreoDoctora.text = correo
+        } else {
+            txtCorreoDoctora.text = "Sin correo registrado"
+        }
+
         actualizarTextoCedulaFirma()
         configuracionCargada = true
         actualizarPreferencias(modoOscuroActivo, recordatoriosActivos)
-        aplicarModoOscuro(modoOscuroActivo)
         mostrarCargando(false)
     }
 
@@ -256,8 +265,8 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
         modoOscuro.isChecked = oscuro
         avisosUrgencias.isChecked = recordatorios
         actualizandoVista = false
-        findViewById<TextView>(R.id.tvModoOscuro).text = if (oscuro) "Activado" else "Desactivado"
-        findViewById<TextView>(R.id.tvAvisosUrgencias).text = if (recordatorios) "Activados" else "Desactivados"
+        findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = if (oscuro) "Activado" else "Desactivado"
+        findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = if (recordatorios) "Activados" else "Desactivados"
     }
 
     fun mostrarCargando(cargando: Boolean) {
@@ -277,8 +286,8 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
 
     fun mostrarError(mensaje: String) {
         if (::txtCedulaFirma.isInitialized && !configuracionCargada) {
-            findViewById<TextView>(R.id.tvModoOscuro).text = "No disponible"
-            findViewById<TextView>(R.id.tvAvisosUrgencias).text = "No disponible"
+            findViewById<TextView>(R.id.tvModoOscuroSubtitulo).text = "No disponible"
+            findViewById<TextView>(R.id.tvAvisosUrgenciasSubtitulo).text = "No disponible"
         }
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }

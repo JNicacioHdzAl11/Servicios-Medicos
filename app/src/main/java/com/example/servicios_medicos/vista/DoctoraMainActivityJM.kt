@@ -38,19 +38,26 @@ class DoctoraMainActivityJM : AppCompatActivity() {
         correo = intent.getStringExtra("correo") ?: ""
         bottomNavDoctora = findViewById(R.id.bottomNavDoctora)
 
+        configurarListeners()
+
         if (savedInstanceState == null) {
-            cargarFragmento(InicioDoctoraFragmentJM())
+            cargarFragmento(crearFragmentoInicio())
             bottomNavDoctora.selectedItemId = R.id.nav_inicio
         }
+    }
 
-        configurarListeners()
+    override fun onResume() {
+        super.onResume()
+        if (::bottomNavDoctora.isInitialized) {
+            bottomNavDoctora.menu.findItem(R.id.nav_inicio)?.isChecked = true
+        }
     }
 
     private fun configurarListeners() {
         bottomNavDoctora.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_inicio -> {
-                    cargarFragmento(InicioDoctoraFragmentJM())
+                    cargarFragmento(crearFragmentoInicio())
                     true
                 }
                 R.id.nav_alumnos -> {
@@ -68,6 +75,15 @@ class DoctoraMainActivityJM : AppCompatActivity() {
                     true
                 }
                 else -> false
+            }
+        }
+    }
+
+    private fun crearFragmentoInicio(): InicioDoctoraFragmentJM {
+        return InicioDoctoraFragmentJM().apply {
+            arguments = Bundle().apply {
+                putString("token", token)
+                putString("correo", correo)
             }
         }
     }

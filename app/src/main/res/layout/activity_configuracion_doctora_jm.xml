@@ -170,7 +170,7 @@
                             app:tint="@color/color_enlace" />
 
                         <TextView
-                            android:id="@+id/tvCorreoInstitucionalTitulo"
+                            android:id="@+id/tvCorreoInstitucional"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
@@ -179,14 +179,14 @@
                             android:textColor="@color/color_texto_principal"
                             android:textSize="15sp"
                             android:textStyle="bold"
-                            app:layout_constraintBottom_toTopOf="@id/tvCorreoInstitucional"
+                            app:layout_constraintBottom_toTopOf="@id/tvCorreoInstitucionalSubtitulo"
                             app:layout_constraintEnd_toStartOf="@id/ivCorreoInstitucionalFlecha"
                             app:layout_constraintStart_toEndOf="@id/ivCorreoInstitucional"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_chainStyle="packed" />
 
                         <TextView
-                            android:id="@+id/tvCorreoInstitucional"
+                            android:id="@+id/tvCorreoInstitucionalSubtitulo"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -194,9 +194,9 @@
                             android:textColor="@color/color_texto_secundario"
                             android:textSize="12sp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="@id/tvCorreoInstitucionalTitulo"
-                            app:layout_constraintStart_toStartOf="@id/tvCorreoInstitucionalTitulo"
-                            app:layout_constraintTop_toBottomOf="@id/tvCorreoInstitucionalTitulo" />
+                            app:layout_constraintEnd_toEndOf="@id/tvCorreoInstitucional"
+                            app:layout_constraintStart_toStartOf="@id/tvCorreoInstitucional"
+                            app:layout_constraintTop_toBottomOf="@id/tvCorreoInstitucional" />
 
                         <ImageView
                             android:id="@+id/ivCorreoInstitucionalFlecha"
@@ -316,7 +316,7 @@
                             app:tint="@color/color_enlace" />
 
                         <TextView
-                            android:id="@+id/tvCambiarContrasenaTitulo"
+                            android:id="@+id/tvCambiarContrasena"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
@@ -325,14 +325,14 @@
                             android:textColor="@color/color_texto_principal"
                             android:textSize="15sp"
                             android:textStyle="bold"
-                            app:layout_constraintBottom_toTopOf="@id/tvCambiarContrasena"
+                            app:layout_constraintBottom_toTopOf="@id/tvCambiarContrasenaSubtitulo"
                             app:layout_constraintEnd_toStartOf="@id/ivCambiarContrasenaFlecha"
                             app:layout_constraintStart_toEndOf="@id/ivCambiarContrasena"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_chainStyle="packed" />
 
                         <TextView
-                            android:id="@+id/tvCambiarContrasena"
+                            android:id="@+id/tvCambiarContrasenaSubtitulo"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -340,9 +340,9 @@
                             android:textColor="@color/color_texto_secundario"
                             android:textSize="12sp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="@id/tvCambiarContrasenaTitulo"
-                            app:layout_constraintStart_toStartOf="@id/tvCambiarContrasenaTitulo"
-                            app:layout_constraintTop_toBottomOf="@id/tvCambiarContrasenaTitulo" />
+                            app:layout_constraintEnd_toEndOf="@id/tvCambiarContrasena"
+                            app:layout_constraintStart_toStartOf="@id/tvCambiarContrasena"
+                            app:layout_constraintTop_toBottomOf="@id/tvCambiarContrasena" />
 
                         <ImageView
                             android:id="@+id/ivCambiarContrasenaFlecha"
@@ -386,7 +386,7 @@
                             app:tint="@color/color_enlace" />
 
                         <TextView
-                            android:id="@+id/tvModoOscuroTitulo"
+                            android:id="@+id/tvModoOscuro"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
@@ -395,14 +395,14 @@
                             android:textColor="@color/color_texto_principal"
                             android:textSize="15sp"
                             android:textStyle="bold"
-                            app:layout_constraintBottom_toTopOf="@id/tvModoOscuro"
+                            app:layout_constraintBottom_toTopOf="@id/tvModoOscuroSubtitulo"
                             app:layout_constraintEnd_toStartOf="@id/swModoOscuro"
                             app:layout_constraintStart_toEndOf="@id/ivModoOscuro"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_chainStyle="packed" />
 
                         <TextView
-                            android:id="@+id/tvModoOscuro"
+                            android:id="@+id/tvModoOscuroSubtitulo"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -410,9 +410,9 @@
                             android:textColor="@color/color_texto_secundario"
                             android:textSize="12sp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="@id/tvModoOscuroTitulo"
-                            app:layout_constraintStart_toStartOf="@id/tvModoOscuroTitulo"
-                            app:layout_constraintTop_toBottomOf="@id/tvModoOscuroTitulo" />
+                            app:layout_constraintEnd_toEndOf="@id/tvModoOscuro"
+                            app:layout_constraintStart_toStartOf="@id/tvModoOscuro"
+                            app:layout_constraintTop_toBottomOf="@id/tvModoOscuro" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/swModoOscuro"
@@ -476,7 +476,7 @@
                         android:paddingBottom="12dp">
 
                         <TextView
-                            android:id="@+id/tvAvisosUrgenciasTitulo"
+                            android:id="@+id/tvAvisosUrgencias"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="16dp"
@@ -484,14 +484,14 @@
                             android:textColor="@color/color_texto_principal"
                             android:textSize="15sp"
                             android:textStyle="bold"
-                            app:layout_constraintBottom_toTopOf="@id/tvAvisosUrgencias"
+                            app:layout_constraintBottom_toTopOf="@id/tvAvisosUrgenciasSubtitulo"
                             app:layout_constraintEnd_toStartOf="@id/swAvisosUrgencias"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_chainStyle="packed" />
 
                         <TextView
-                            android:id="@+id/tvAvisosUrgencias"
+                            android:id="@+id/tvAvisosUrgenciasSubtitulo"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -499,9 +499,9 @@
                             android:textColor="@color/color_texto_secundario"
                             android:textSize="12sp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="@id/tvAvisosUrgenciasTitulo"
-                            app:layout_constraintStart_toStartOf="@id/tvAvisosUrgenciasTitulo"
-                            app:layout_constraintTop_toBottomOf="@id/tvAvisosUrgenciasTitulo" />
+                            app:layout_constraintEnd_toEndOf="@id/tvAvisosUrgencias"
+                            app:layout_constraintStart_toStartOf="@id/tvAvisosUrgencias"
+                            app:layout_constraintTop_toBottomOf="@id/tvAvisosUrgencias" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/swAvisosUrgencias"
@@ -840,5 +840,18 @@
             app:iconTint="@color/color_enlace" />
 
     </LinearLayout>
+
+    <!-- Contenedor para AjustesCorreoFragmentC y AjustesContrasenaFragmentC -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/contenedorAjustesJM"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/color_fondo"
+        android:elevation="12dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
