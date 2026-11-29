@@ -35,6 +35,7 @@ class InicioDoctoraFragmentJM : Fragment() {
     private lateinit var txtProxima2: TextView
     private lateinit var txtDetalleProxima2: TextView
     private lateinit var txtHoraProxima2: TextView
+    private lateinit var btnAbrirExpedienteAlumno: MaterialButton
     private lateinit var btnTerminarConsulta: MaterialButton
     private lateinit var btnAjustesDoctora: ImageButton
     private lateinit var presentador: clsInicioDoctoraPresentadorJM
@@ -84,6 +85,7 @@ class InicioDoctoraFragmentJM : Fragment() {
         txtProxima2 = view.findViewById(R.id.txtProxima2)
         txtDetalleProxima2 = view.findViewById(R.id.txtDetalleProxima2)
         txtHoraProxima2 = view.findViewById(R.id.txtHoraProxima2)
+        btnAbrirExpedienteAlumno = view.findViewById(R.id.btnAbrirExpedienteAlumno)
         btnTerminarConsulta = view.findViewById(R.id.btnVerExpedienteAlumno)
         btnAjustesDoctora = view.findViewById(R.id.btnConfiguracion)
 
@@ -104,6 +106,13 @@ class InicioDoctoraFragmentJM : Fragment() {
             destino.putExtra("token", token)
             destino.putExtra("correo", correo)
             startActivity(destino)
+        }
+        btnAbrirExpedienteAlumno.setOnClickListener {
+            if (matriculaEspera.isBlank()) {
+                mostrarError("No hay un paciente en espera para ver su expediente.")
+                return@setOnClickListener
+            }
+            (activity as? DoctoraMainActivityJM)?.abrirExpedienteAlumno(matriculaEspera)
         }
         btnTerminarConsulta.setOnClickListener {
             if (::presentador.isInitialized) {
@@ -152,6 +161,7 @@ class InicioDoctoraFragmentJM : Fragment() {
         signos: String
     ) {
         matriculaEspera = matricula
+        btnAbrirExpedienteAlumno.isEnabled = matricula.isNotBlank()
         txtInicialesPaciente.text = iniciales
         txtNombrePaciente.text = nombre
         txtMatriculaEdad.text = detalle

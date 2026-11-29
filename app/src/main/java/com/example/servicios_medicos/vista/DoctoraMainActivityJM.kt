@@ -53,6 +53,14 @@ class DoctoraMainActivityJM : AppCompatActivity() {
         }
     }
 
+    fun abrirExpedienteAlumno(matricula: String) {
+        val destino = Intent(this, ExpedienteMedicoAlumActivityJM::class.java)
+        destino.putExtra("token", token)
+        destino.putExtra("correo", correo)
+        destino.putExtra("matricula", matricula)
+        startActivity(destino)
+    }
+
     private fun configurarListeners() {
         bottomNavDoctora.setOnItemSelectedListener { item ->
             when (item.itemId) {

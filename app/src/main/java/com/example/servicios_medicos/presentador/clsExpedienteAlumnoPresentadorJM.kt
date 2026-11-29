@@ -1,5 +1,6 @@
 package com.example.servicios_medicos.presentador
 
+import com.example.servicios_medicos.Data.ExpedienteDoctoraDataJM
 import com.example.servicios_medicos.Data.dataExpedienteDoctoraJM
 import com.example.servicios_medicos.modelo.clsExpedienteAlumnoModeloJM
 import com.example.servicios_medicos.vista.ExpedienteAlumnoActivityJM
@@ -67,27 +68,68 @@ class clsExpedienteAlumnoPresentadorJM(private val vista: ExpedienteAlumnoActivi
             return
         }
 
+        val nombre = exp.nombrePaciente.trim().ifEmpty { exp.alumno?.nombreCompleto.orEmpty().trim() }
+        val mat = exp.matricula.trim().ifEmpty { exp.alumno?.matricula.orEmpty().trim() }
+        val edad = exp.edad.trim().ifEmpty { exp.expediente?.edad.orEmpty().trim() }
+
+        val area = exp.alumno?.area.orEmpty().trim()
+        val cuatri = exp.alumno?.cuatrimestre.orEmpty().trim()
+        val grupo = exp.alumno?.grupo.orEmpty().trim()
+        val gradoGrupo = listOfNotNull(
+            cuatri.takeIf { it.isNotEmpty() }?.let { "${it}°" },
+            grupo.takeIf { it.isNotEmpty() }
+        ).joinToString(" ")
+        val carreraGrupoCalculada = listOfNotNull(
+            area.takeIf { it.isNotEmpty() },
+            gradoGrupo.takeIf { it.isNotEmpty() }
+        ).joinToString(" · ")
+        val carreraGrupo = exp.carreraGrupo.trim().ifEmpty { carreraGrupoCalculada }
+
+        val alergia = exp.alergia.trim().ifEmpty { exp.expediente?.alergias.orEmpty().trim() }
+        val tipoSangre = exp.tipoSangre.trim().ifEmpty { exp.expediente?.tipoSangre.orEmpty().trim() }
+        val enfermedades = exp.enfermedadesCronicas.trim().ifEmpty { exp.expediente?.enfermedades.orEmpty().trim() }
+        val alergenos = exp.alergenosDetalle.trim().ifEmpty { exp.expediente?.alergias.orEmpty().trim() }
+        val cirugias = exp.cirugiasPrevias.trim().ifEmpty { exp.expediente?.antecedentes.orEmpty().trim() }
+        val tratamiento = exp.tratamientoHabitual.trim().ifEmpty { exp.expediente?.motivoConsulta.orEmpty().trim() }
+
+        val c1 = exp.consulta1.trim().ifEmpty { formatearConsultaItem(exp, 0) }
+        val c2 = exp.consulta2.trim().ifEmpty { formatearConsultaItem(exp, 1) }
+
         val iniciales = if (exp.iniciales.isNotEmpty()) {
             exp.iniciales
         } else {
-            modelo.armarIniciales(exp.nombrePaciente)
+            modelo.armarIniciales(nombre)
         }
         vista.mostrarPaciente(
             iniciales,
-            exp.nombrePaciente,
-            modelo.formatearMatriculaEdad(exp.matricula, exp.edad),
-            exp.carreraGrupo
+            nombre,
+            modelo.formatearMatriculaEdad(mat, edad),
+            carreraGrupo
         )
         vista.mostrarClinicos(
-            "Alergia: ${exp.alergia}",
-            "Tipo de sangre: ${exp.tipoSangre}",
-            "Enfermedades crónicas: ${exp.enfermedadesCronicas}"
+            "Alergia: $alergia",
+            "Tipo de sangre: $tipoSangre",
+            "Enfermedades crónicas: $enfermedades"
         )
         vista.mostrarAntecedentes(
-            "Alérgenos: ${exp.alergenosDetalle}",
-            "Cirugías previas: ${exp.cirugiasPrevias}",
-            "Tratamiento habitual: ${exp.tratamientoHabitual}"
+            "Alérgenos: $alergenos",
+            "Cirugías previas: $cirugias",
+            "Tratamiento habitual: $tratamiento"
         )
-        vista.mostrarConsultas(exp.consulta1, exp.consulta2)
+        vista.mostrarConsultas(c1, c2)
+    }
+
+    private fun formatearConsultaItem(exp: ExpedienteDoctoraDataJM, indice: Int): String {
+        val item = exp.historialConsultas.getOrNull(indice) ?: return ""
+        val fecha = item.fechaConsulta.trim()
+        val tema = item.diagnostico?.trim()?.takeIf { it.isNotEmpty() }
+            ?: item.motivo?.trim()?.takeIf { it.isNotEmpty() }
+            ?: ""
+        val titulo = listOfNotNull(
+            fecha.takeIf { it.isNotEmpty() },
+            tema.takeIf { it.isNotEmpty() }
+        ).joinToString(" · ")
+        val notas = item.notas?.trim().orEmpty()
+        return if (notas.isNotEmpty()) "$titulo — $notas" else titulo
     }
 }

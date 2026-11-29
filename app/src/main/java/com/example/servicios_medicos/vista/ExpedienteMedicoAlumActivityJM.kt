@@ -2,17 +2,22 @@ package com.example.servicios_medicos.vista
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.servicios_medicos.R
 import com.example.servicios_medicos.presentador.clsExpedienteMedicoAlumPresentadorJM
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView
 
 class ExpedienteMedicoAlumActivityJM : AppCompatActivity() {
@@ -28,8 +33,15 @@ class ExpedienteMedicoAlumActivityJM : AppCompatActivity() {
     private lateinit var txtAlergenosDetalle: TextView
     private lateinit var txtCirugiasPrevias: TextView
     private lateinit var txtTratamientoHabitual: TextView
+    private lateinit var clContenidoExpediente: ConstraintLayout
+    private lateinit var txtTituloHistorial: TextView
+    private lateinit var cardConsulta1: MaterialCardView
+    private lateinit var cardConsulta2: MaterialCardView
+    private lateinit var txtConsulta1: TextView
+    private lateinit var txtConsulta2: TextView
     private lateinit var txtPieExpediente: TextView
 
+    private val tarjetasHistorialDinamicas = mutableListOf<MaterialCardView>()
     private var btnIniciarNuevaConsulta: MaterialButton? = null
     private var ivAvatarMedico: ShapeableImageView? = null
     private var rvHistorialConsultas: RecyclerView? = null
@@ -62,6 +74,12 @@ class ExpedienteMedicoAlumActivityJM : AppCompatActivity() {
         txtAlergenosDetalle = findViewById(R.id.txtAlergenosDetalle)
         txtCirugiasPrevias = findViewById(R.id.txtCirugiasPrevias)
         txtTratamientoHabitual = findViewById(R.id.txtTratamientoHabitual)
+        clContenidoExpediente = findViewById(R.id.clContenidoExpediente)
+        txtTituloHistorial = findViewById(R.id.txtTituloHistorial)
+        cardConsulta1 = findViewById(R.id.cardConsulta1)
+        cardConsulta2 = findViewById(R.id.cardConsulta2)
+        txtConsulta1 = findViewById(R.id.txtConsulta1)
+        txtConsulta2 = findViewById(R.id.txtConsulta2)
         txtPieExpediente = findViewById(R.id.txtPieExpediente)
         btnIniciarNuevaConsulta = findViewById(resources.getIdentifier("btnIniciarNuevaConsulta", "id", packageName))
         ivAvatarMedico = findViewById(resources.getIdentifier("ivAvatarMedico", "id", packageName))
@@ -143,8 +161,94 @@ class ExpedienteMedicoAlumActivityJM : AppCompatActivity() {
         txtTratamientoHabitual.text = tratamiento
     }
 
-    fun mostrarHistorialConsultas(consultas: List<Any>) { // actualiza la lista de consultas recientes si existe el RecyclerView
+    fun mostrarHistorialConsultas(consultas: List<Any>) { // muestra todo el historial de consultas sin cortar
         rvHistorialConsultas?.tag = consultas
+
+        for (tarjeta in tarjetasHistorialDinamicas) {
+            clContenidoExpediente.removeView(tarjeta)
+        }
+        tarjetasHistorialDinamicas.clear()
+
+        cardConsulta1.visibility = View.GONE
+        cardConsulta2.visibility = View.GONE
+
+        val elementos = consultas
+            .map { it.toString().trim() }
+            .filter { it.isNotEmpty() }
+
+        val listaFinal = if (elementos.isEmpty()) {
+            listOf("Sin consultas recientes registradas")
+        } else {
+            elementos
+        }
+
+        val density = resources.displayMetrics.density
+        val marginTopPx = (10 * density).toInt()
+        val paddingPx = (16 * density).toInt()
+        val radioPx = 14 * density
+        val strokePx = (1 * density).toInt()
+
+        var anclaInferiorId = txtTituloHistorial.id
+
+        for (textoConsulta in listaFinal) {
+            val tarjeta = MaterialCardView(
+                this,
+                null,
+                com.google.android.material.R.attr.materialCardViewOutlinedStyle
+            ).apply {
+                id = View.generateViewId()
+                radius = radioPx
+                cardElevation = 0f
+                setCardBackgroundColor(ContextCompat.getColor(context, R.color.color_fondo))
+                strokeColor = ContextCompat.getColor(context, R.color.color_borde)
+                strokeWidth = strokePx
+            }
+
+            val contenedor = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(paddingPx, paddingPx, paddingPx, paddingPx)
+            }
+
+            val textoView = TextView(this).apply {
+                text = textoConsulta
+                setTextColor(ContextCompat.getColor(context, R.color.color_texto_principal))
+                textSize = 14f
+            }
+
+            contenedor.addView(
+                textoView,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+
+            tarjeta.addView(
+                contenedor,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+
+            val params = ConstraintLayout.LayoutParams(
+                0,
+                ConstraintLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topToBottom = anclaInferiorId
+                startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+                endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+                topMargin = marginTopPx
+            }
+
+            clContenidoExpediente.addView(tarjeta, params)
+            tarjetasHistorialDinamicas.add(tarjeta)
+            anclaInferiorId = tarjeta.id
+        }
+
+        val pieParams = txtPieExpediente.layoutParams as ConstraintLayout.LayoutParams
+        pieParams.topToBottom = anclaInferiorId
+        txtPieExpediente.layoutParams = pieParams
     }
 
     fun mostrarError(mensaje: String) { // muestra un mensaje cuando algo sale mal

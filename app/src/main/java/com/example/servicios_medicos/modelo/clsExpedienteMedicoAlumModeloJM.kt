@@ -1,12 +1,25 @@
 package com.example.servicios_medicos.modelo
 
+import com.example.servicios_medicos.Data.dataExpedienteDoctoraJM
 import com.example.servicios_medicos.network.RetrofitCliente
 import retrofit2.Response
 
 class clsExpedienteMedicoAlumModeloJM {
 
-    suspend fun obtenerExpedientePorMatricula(token: String, matricula: String): Response<dataExpedienteAlumno> { // pide el expediente clinico del alumno por matricula
-        return RetrofitCliente.apiServiceExpedienteJM.obtenerExpedientePorMatricula("Bearer $token", matricula)
+    suspend fun obtenerExpedientePorMatricula(
+        token: String,
+        matricula: String
+    ): Response<dataExpedienteAlumno> { // pide el expediente clinico del alumno por matricula
+        val bearer = if (token.startsWith("Bearer ", ignoreCase = true)) token else "Bearer $token"
+        return RetrofitCliente.apiServiceExpedienteJM.obtenerExpedientePorMatricula(bearer, matricula)
+    }
+
+    suspend fun obtenerExpedienteDoctoraPorMatricula(
+        token: String,
+        matricula: String
+    ): Response<dataExpedienteDoctoraJM> { // pide el expediente desde el endpoint de doctora
+        val bearer = if (token.startsWith("Bearer ", ignoreCase = true)) token else "Bearer $token"
+        return RetrofitCliente.apiServiceExpedienteJM.obtenerExpedienteDoctoraPorMatricula(bearer, matricula)
     }
 
     fun armarIniciales(nombreCompleto: String?): String { // toma las dos primeras iniciales del nombre del alumno

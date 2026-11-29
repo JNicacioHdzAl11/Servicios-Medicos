@@ -1,5 +1,6 @@
 package com.example.servicios_medicos.network
 
+import com.example.servicios_medicos.Data.dataExpedienteDoctoraJM
 import com.example.servicios_medicos.modelo.PeticionConsultaJM
 import com.example.servicios_medicos.modelo.PeticionRecetaJM
 import com.example.servicios_medicos.modelo.dataDetalleConsultaJM
@@ -26,7 +27,7 @@ interface ApiServiceExpedienteJM {
         @Header("Authorization") tokenBearer: String
     ): Response<dataExpedienteAlumno>
 
-    @GET("expediente/obtener_expediente.php")
+    @GET("doctora/expediente_alumno.php")
     suspend fun obtenerExpedientePorMatricula(
         @Header("Authorization") tokenBearer: String,
         @Query("matricula") matricula: String
@@ -61,4 +62,10 @@ interface ApiServiceExpedienteJM {
         @Header("Authorization") tokenBearer: String,
         @Query("id_consulta") idConsulta: Int
     ): Response<dataDetalleConsultaJM>
+
+    @GET("doctora/expediente_alumno.php")
+    suspend fun obtenerExpedienteDoctoraPorMatricula(
+        @Header("Authorization") tokenBearer: String,
+        @Query("matricula") matricula: String
+    ): Response<dataExpedienteDoctoraJM>
 }
