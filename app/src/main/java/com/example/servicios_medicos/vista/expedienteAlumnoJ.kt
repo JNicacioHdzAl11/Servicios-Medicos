@@ -18,6 +18,7 @@ import com.example.servicios_medicos.Data.dataSolicitudExpedienteJ
 import com.example.servicios_medicos.presentador.clsExpedienteAlumPresentadorJM
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.example.servicios_medicos.Data.dataConsultaJN
+import androidx.activity.OnBackPressedCallback
 
 class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickListener {
 
@@ -62,6 +63,7 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
         } else {
             mostrarError("No se recibió token de sesión")
         }
+
     }
 
     private fun enlazarVistas(view: View) {
