@@ -8,12 +8,14 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import com.example.servicios_medicos.R
 import com.example.servicios_medicos.Data.PerfilData
 import com.example.servicios_medicos.presentador.clsPerfilPresentadorJM
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.bottomnavigation.BottomNavigationView
+
 
 class perfilAlumnoN : Fragment() {
 
@@ -67,6 +69,7 @@ class perfilAlumnoN : Fragment() {
         presentador = clsPerfilPresentadorJM(this)
 
         configurarListeners()
+        configurarBotonAtras()
 
         val token = requireActivity().intent.getStringExtra("token") ?: ""
         val matriculaLogin = requireActivity().intent.getStringExtra("identificador") ?: ""
@@ -118,6 +121,17 @@ class perfilAlumnoN : Fragment() {
             startActivity(destino)
             requireActivity().finish()
         }
+    }
+    private fun configurarBotonAtras() {
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
+                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
+                }
+            }
+        )
     }
 
     fun mostrarCargando(cargando: Boolean) {

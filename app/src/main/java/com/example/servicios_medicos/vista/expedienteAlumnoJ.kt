@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,7 +19,7 @@ import com.example.servicios_medicos.Data.dataSolicitudExpedienteJ
 import com.example.servicios_medicos.presentador.clsExpedienteAlumPresentadorJM
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.example.servicios_medicos.Data.dataConsultaJN
-import androidx.activity.OnBackPressedCallback
+
 
 class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickListener {
 
@@ -54,6 +55,7 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
 
         enlazarVistas(view)
         configurarListeners()
+        configurarBotonAtras()
 
         presentador = clsExpedienteAlumPresentadorJM(this)
 
@@ -100,6 +102,17 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
             destino.putExtra("correo", requireActivity().intent.getStringExtra("correo"))
             startActivity(destino)
         }
+    }
+    private fun configurarBotonAtras() {
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
+                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
+                }
+            }
+        )
     }
 
     fun mostrarCargando(cargando: Boolean) {

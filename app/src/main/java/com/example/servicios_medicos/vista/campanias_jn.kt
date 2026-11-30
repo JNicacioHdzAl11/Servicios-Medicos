@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,6 +19,7 @@ import com.example.servicios_medicos.presentador.clsCampaniasPresentadorN
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.bottomnavigation.BottomNavigationView
+
 
 class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener {
 
@@ -66,6 +68,9 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
         presentador = clsCampaniasPresentadorN(this)
 
         configurarListeners()
+        configurarBotonAtras()
+
+
 
         val token = requireActivity().intent.getStringExtra("token") ?: ""
 
@@ -81,6 +86,17 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
             val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
             bnvNavegacion.selectedItemId = R.id.nav_inicio
         }
+    }
+    private fun configurarBotonAtras() {
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
+                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
+                }
+            }
+        )
     }
 
     override fun onVerInformacionClick(campania: dataCampaniaJN) {
