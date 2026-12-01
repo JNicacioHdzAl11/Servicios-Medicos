@@ -9,9 +9,12 @@ class clsExpedienteMedicoAlumModeloJM {
     suspend fun obtenerExpedientePorMatricula(
         token: String,
         matricula: String
-    ): Response<dataExpedienteAlumno> { // pide el expediente clinico del alumno por matricula
-        val bearer = if (token.startsWith("Bearer ", ignoreCase = true)) token else "Bearer $token"
-        return RetrofitCliente.apiServiceExpedienteJM.obtenerExpedientePorMatricula(bearer, matricula)
+    ): Response<dataExpedienteDoctoraJM> { // pide el expediente clinico del alumno por matricula
+        val bearer = if (token.startsWith(prefix = "Bearer ", ignoreCase = true)) token else "Bearer $token"
+        return RetrofitCliente.apiServiceExpedienteJM.obtenerExpedienteDoctoraPorMatricula(
+            tokenBearer = bearer,
+            matricula = matricula
+        )
     }
 
     suspend fun obtenerExpedienteDoctoraPorMatricula(
