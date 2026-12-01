@@ -29,6 +29,19 @@ class CrearCuentaActivityC : AppCompatActivity() {
     private lateinit var spnGrupo: Spinner
     private lateinit var spnCuatrimestre: Spinner
 
+    private lateinit var etCurp: TextInputEditText
+    private lateinit var etNss: TextInputEditText
+    private lateinit var etEdad: TextInputEditText
+    private lateinit var spnSexo: Spinner
+    private lateinit var spnTipoSangre: Spinner
+    private lateinit var etPeso: TextInputEditText
+    private lateinit var etTalla: TextInputEditText
+    private lateinit var etAlergias: TextInputEditText
+    private lateinit var etEnfermedades: TextInputEditText
+    private lateinit var etAntecedentes: TextInputEditText
+    private lateinit var etRevisionOcular: TextInputEditText
+    private lateinit var etMotivoConsulta: TextInputEditText
+
     private lateinit var btnCrearCuenta: MaterialButton
     private lateinit var presentador: clsCrearCuentaPresentadorC
 
@@ -59,6 +72,21 @@ class CrearCuentaActivityC : AppCompatActivity() {
         spnCarrera = findViewById(R.id.spnCarrera)
         spnGrupo = findViewById(R.id.spnGrupo)
         spnCuatrimestre = findViewById(R.id.spnCuatrimestre)
+
+        etCurp = findViewById(R.id.etCurp)
+        etNss = findViewById(R.id.etNss)
+        etEdad = findViewById(R.id.etEdad)
+        spnSexo = findViewById(R.id.spnSexo)
+        spnTipoSangre = findViewById(R.id.spnTipoSangre)
+        etPeso = findViewById(R.id.etPeso)
+        etTalla = findViewById(R.id.etTalla)
+        etAlergias = findViewById(R.id.etAlergias)
+        etEnfermedades = findViewById(R.id.etEnfermedades)
+        etAntecedentes = findViewById(R.id.etAntecedentes)
+        etRevisionOcular = findViewById(R.id.etRevisionOcular)
+        etMotivoConsulta = findViewById(R.id.etMotivoConsulta)
+        llenarSpinnerMedico(spnSexo, arrayOf("Selecciona tu sexo", "Femenino", "Masculino", "Prefiero no indicar"))
+        llenarSpinnerMedico(spnTipoSangre, arrayOf("Selecciona tu tipo de sangre", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "No lo sé"))
 
         btnCrearCuenta = findViewById(R.id.btnCrearCuenta)
 
@@ -92,6 +120,23 @@ class CrearCuentaActivityC : AppCompatActivity() {
                         return
                     }
 
+                    val curp = etCurp.text.toString().trim().uppercase()
+                    val nss = etNss.text.toString().trim()
+                    val edad = etEdad.text.toString().trim().toIntOrNull()
+                    if (curp.isNotEmpty() && !curp.matches(Regex("[A-Z0-9]{18}"))) {
+                        etCurp.error = "La CURP debe tener 18 caracteres"
+                        return
+                    }
+                    if (nss.isNotEmpty() && !nss.matches(Regex("[0-9]{11}"))) {
+                        etNss.error = "El NSS debe tener 11 dígitos"
+                        return
+                    }
+                    if (etEdad.text.toString().isNotBlank() && (edad == null || edad !in 1..120)) {
+                        etEdad.error = "Edad no válida"
+                        return
+                    }
+                    if (!validarDecimal(etPeso) || !validarDecimal(etTalla)) return
+
                     presentador.crearCuenta(
                         nombre,
                         matricula,
@@ -100,11 +145,45 @@ class CrearCuentaActivityC : AppCompatActivity() {
                         confirmar,
                         carrera.id,
                         grupo.id,
-                        cuatrimestre.id
+                        cuatrimestre.id,
+                        if (curp.isEmpty()) null else curp,
+                        if (nss.isEmpty()) null else nss,
+                        edad,
+                        if (spnSexo.selectedItemPosition in 1..2) spnSexo.selectedItem.toString() else null,
+                        if (spnTipoSangre.selectedItemPosition in 1..8) spnTipoSangre.selectedItem.toString() else null,
+                        textoOpcional(etPeso),
+                        textoOpcional(etTalla),
+                        textoOpcional(etAlergias),
+                        textoOpcional(etEnfermedades),
+                        textoOpcional(etAntecedentes),
+                        textoOpcional(etRevisionOcular),
+                        textoOpcional(etMotivoConsulta)
                     )
                 }
             }
         )
+    }
+
+    private fun textoOpcional(campo: TextInputEditText): String? {
+        val texto = campo.text.toString().trim()
+        return if (texto.isEmpty()) null else texto
+    }
+
+    private fun validarDecimal(campo: TextInputEditText): Boolean {
+        val texto = campo.text.toString().trim()
+        if (texto.isEmpty()) return true
+        val valor = texto.toDoubleOrNull()
+        if (valor == null || !valor.isFinite() || valor <= 0) {
+            campo.error = "Escribe un valor positivo"
+            return false
+        }
+        return true
+    }
+
+    private fun llenarSpinnerMedico(spinner: Spinner, opciones: Array<String>) {
+        val adaptador = ArrayAdapter(this, R.layout.item_spinner_c, opciones)
+        adaptador.setDropDownViewResource(R.layout.item_spinner_lista)
+        spinner.adapter = adaptador
     }
 
     private fun llenarSpinner(

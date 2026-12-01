@@ -54,7 +54,19 @@ class clsCrearCuentaPresentadorC(private val vista: CrearCuentaActivityC) {
         confirmar: String,
         idArea: Int,
         idGrupo: Int,
-        idCuatrimestre: Int
+        idCuatrimestre: Int,
+        curp: String? = null,
+        nss: String? = null,
+        edad: Int? = null,
+        sexo: String? = null,
+        tipo_sangre: String? = null,
+        peso: String? = null,
+        talla: String? = null,
+        alergias: String? = null,
+        enfermedades: String? = null,
+        antecedentes: String? = null,
+        revision_ocular: String? = null,
+        motivo_consulta: String? = null
     ) {
 
         if (nombre.isBlank() ||
@@ -111,7 +123,19 @@ class clsCrearCuentaPresentadorC(private val vista: CrearCuentaActivityC) {
                     confirmar,
                     idArea,
                     idGrupo,
-                    idCuatrimestre
+                    idCuatrimestre,
+                    curp,
+                    nss,
+                    edad,
+                    sexo,
+                    tipo_sangre,
+                    peso,
+                    talla,
+                    alergias,
+                    enfermedades,
+                    antecedentes,
+                    revision_ocular,
+                    motivo_consulta
                 )
 
                 val resultado = respuesta.body()
