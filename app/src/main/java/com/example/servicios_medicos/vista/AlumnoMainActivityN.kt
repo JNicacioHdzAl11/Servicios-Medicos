@@ -30,6 +30,7 @@ class AlumnoMainActivityN : AppCompatActivity() {
 
         configurarListeners()
     }
+
     private fun configurarListeners() {
         bnvNavegacion.setOnItemSelectedListener { item ->
             when (item.itemId) {

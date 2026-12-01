@@ -3,119 +3,176 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardMedicamento"
     style="@style/Widget.Material3.CardView.Outlined"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/color_fondo"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/diagnostico_superficie"
     app:cardCornerRadius="12dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/color_borde"
+    app:strokeColor="@color/diagnostico_borde"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="14dp">
+        android:padding="16dp">
 
+        <!-- Nombre · Concentración -->
         <TextView
-            android:id="@+id/txtNombreMedicamentoItem"
-            android:layout_width="0dp"
+            android:id="@+id/txtNombreMedicamento"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text=""
-            android:textColor="@color/color_texto_principal"
-            android:textSize="15sp"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/btnEliminarMedicamentoItem"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toStartOf="@id/txtSeparadorNombre"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Paracetamol 500mg" />
+            tools:text="Loratadina" />
 
         <TextView
-            android:id="@+id/txtPresentacionViaItem"
-            android:layout_width="0dp"
+            android:id="@+id/txtSeparadorNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="@string/diagnostico_separador"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtNombreMedicamento"
+            app:layout_constraintEnd_toStartOf="@id/txtConcentracion"
+            app:layout_constraintStart_toEndOf="@id/txtNombreMedicamento" />
+
+        <TextView
+            android:id="@+id/txtConcentracion"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text=""
-            android:textColor="@color/color_texto_secundario"
-            android:textSize="12sp"
-            app:layout_constraintEnd_toStartOf="@id/btnEliminarMedicamentoItem"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtNombreMedicamentoItem"
-            tools:text="Tableta · Vía oral" />
-
-        <ImageButton
-            android:id="@+id/btnEliminarMedicamentoItem"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Eliminar medicamento"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtNombreMedicamento"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="#DC2626" />
+            app:layout_constraintStart_toEndOf="@id/txtSeparadorNombre"
+            tools:text="10 mg" />
 
+        <!-- Cantidad · Vía de administración -->
         <TextView
-            android:id="@+id/txtDosisItem"
-            android:layout_width="0dp"
+            android:id="@+id/txtCantidad"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_marginEnd="4dp"
-            android:background="@color/color_fondo_secundario"
-            android:padding="8dp"
             android:text=""
-            android:textColor="@color/color_texto_principal"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/txtFrecuenciaItem"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="14sp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toStartOf="@id/txtSeparadorVia"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtPresentacionViaItem"
-            tools:text="Dosis\n1 tableta" />
+            app:layout_constraintTop_toBottomOf="@id/txtNombreMedicamento"
+            tools:text="1 tableta" />
 
         <TextView
-            android:id="@+id/txtFrecuenciaItem"
-            android:layout_width="0dp"
+            android:id="@+id/txtSeparadorVia"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_marginEnd="4dp"
-            android:background="@color/color_fondo_secundario"
-            android:padding="8dp"
-            android:text=""
-            android:textColor="@color/color_texto_principal"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintBaseline_toBaselineOf="@id/txtDosisItem"
-            app:layout_constraintEnd_toStartOf="@id/txtDuracionItem"
-            app:layout_constraintStart_toEndOf="@id/txtDosisItem"
-            tools:text="Frecuencia\nCada 8 h" />
+            android:text="@string/diagnostico_separador"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="14sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtCantidad"
+            app:layout_constraintEnd_toStartOf="@id/txtViaAdministracion"
+            app:layout_constraintStart_toEndOf="@id/txtCantidad" />
 
         <TextView
-            android:id="@+id/txtDuracionItem"
+            android:id="@+id/txtViaAdministracion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="14sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtCantidad"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/txtSeparadorVia"
+            tools:text="Vía oral" />
+
+        <!-- Frecuencia · Horario -->
+        <TextView
+            android:id="@+id/txtFrecuencia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text=""
+            android:textColor="@color/diagnostico_texto_secundario"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toStartOf="@id/txtSeparadorHorario"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtCantidad"
+            tools:text="Cada 24 h" />
+
+        <TextView
+            android:id="@+id/txtSeparadorHorario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="@string/diagnostico_separador"
+            android:textColor="@color/diagnostico_texto_secundario"
+            android:textSize="12sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtFrecuencia"
+            app:layout_constraintEnd_toStartOf="@id/txtHorario"
+            app:layout_constraintStart_toEndOf="@id/txtFrecuencia" />
+
+        <TextView
+            android:id="@+id/txtHorario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/diagnostico_texto_secundario"
+            android:textSize="12sp"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtFrecuencia"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/txtSeparadorHorario"
+            tools:text="08:00" />
+
+        <!-- Duración -->
+        <TextView
+            android:id="@+id/txtLabelDuracion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/diagnostico_label_duracion"
+            android:textColor="@color/diagnostico_texto_principal"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtHorario" />
+
+        <TextView
+            android:id="@+id/txtDuracion"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:background="@color/color_fondo_secundario"
-            android:padding="8dp"
             android:text=""
-            android:textColor="@color/color_texto_principal"
+            android:textColor="@color/diagnostico_texto_principal"
             android:textSize="12sp"
             android:textStyle="bold"
-            app:layout_constraintBaseline_toBaselineOf="@id/txtDosisItem"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtLabelDuracion"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/txtFrecuenciaItem"
-            tools:text="Duración\n2 días" />
-
-        <TextView
-            android:id="@+id/txtNotaMedicamentoItem"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text=""
-            android:textColor="@color/color_texto_secundario"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtDosisItem"
-            tools:text="Solo en caso de dolor." />
+            app:layout_constraintStart_toEndOf="@id/txtLabelDuracion"
+            tools:text="5 días" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -431,6 +431,103 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <LinearLayout
+            android:id="@+id/llDatosExpedienteC"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilConfirmarContrasena">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Datos del expediente" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/color_texto_principal" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Datos opcionales y autoinformados. Si desconoces un dato, déjalo vacío." android:textColor="@color/color_texto_secundario" android:textSize="13sp" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="CURP" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etCurp" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapCharacters" android:maxLength="18" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Número de seguridad social" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etNss" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="11" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Edad" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etEdad" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="3" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Sexo" android:textColor="@color/color_texto_principal" />
+            <Spinner
+                android:id="@+id/spnSexo"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_spinner"
+                android:dropDownVerticalOffset="60dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:popupBackground="@drawable/bg_spinner_lista"
+                android:spinnerMode="dropdown" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Tipo de sangre" android:textColor="@color/color_texto_principal" />
+            <Spinner
+                android:id="@+id/spnTipoSangre"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_spinner"
+                android:dropDownVerticalOffset="60dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:popupBackground="@drawable/bg_spinner_lista"
+                android:spinnerMode="dropdown" />
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Peso (kg)" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etPeso" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLength="10" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Talla (m)" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etTalla" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:maxLength="10" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Alergias" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etAlergias" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine" android:maxLength="500" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Enfermedades o padecimientos" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etEnfermedades" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine" android:maxLength="500" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Antecedentes y cirugías" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etAntecedentes" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine" android:maxLength="500" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Revisión ocular" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etRevisionOcular" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine" android:maxLength="500" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                app:hintEnabled="false" app:boxBackgroundColor="@color/color_campo_fondo" app:boxStrokeColor="@color/selector_campo_borde" app:boxCornerRadiusBottomEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusTopStart="12dp" app:boxStrokeWidth="1dp" app:boxStrokeWidthFocused="2dp">
+                <com.google.android.material.textfield.TextInputEditText android:hint="Motivo de consulta (opcional)" android:textColor="@color/color_texto_principal" android:textColorHint="@color/color_texto_secundario" android:textSize="15sp" android:id="@+id/etMotivoConsulta" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine" android:maxLength="500" android:maxLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
         <!-- Aceptación del aviso de privacidad -->
         <TextView
             android:id="@+id/tvAceptoPrivacidad"
@@ -446,7 +543,7 @@
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tilConfirmarContrasena" />
+            app:layout_constraintTop_toBottomOf="@id/llDatosExpedienteC" />
 
         <!-- Botón principal -->
         <com.google.android.material.button.MaterialButton

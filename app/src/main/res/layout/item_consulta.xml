@@ -3,10 +3,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardConsulta"
     style="@style/Widget.Material3.CardView.Outlined"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="12dp"
     app:cardBackgroundColor="@color/color_fondo"
     app:cardCornerRadius="12dp"
     app:cardElevation="0dp"
@@ -19,69 +20,58 @@
         android:padding="16dp">
 
         <TextView
-            android:id="@+id/txtFechaConsultaItem"
+            android:id="@+id/txtFecha"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:lineSpacingExtra="2sp"
             android:text=""
             android:textColor="@color/color_texto_secundario"
             android:textSize="12sp"
-            app:layout_constraintEnd_toStartOf="@id/txtEstadoConsultaItem"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="03 nov 2026" />
 
         <TextView
-            android:id="@+id/txtEstadoConsultaItem"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="@color/color_enlace"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintBaseline_toBaselineOf="@id/txtFechaConsultaItem"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="Finalizada" />
-
-        <TextView
-            android:id="@+id/txtMotivoConsultaItem"
+            android:id="@+id/txtServicio"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2sp"
             android:text=""
             android:textColor="@color/color_texto_principal"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtFechaConsultaItem"
+            app:layout_constraintTop_toBottomOf="@id/txtFecha"
             tools:text="Revisión general" />
 
         <TextView
-            android:id="@+id/txtMedicoDiagnosticoItem"
+            android:id="@+id/txtMedico"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2sp"
             android:text=""
             android:textColor="@color/color_texto_secundario"
-            android:textSize="12sp"
+            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtMotivoConsultaItem"
+            app:layout_constraintTop_toBottomOf="@id/txtServicio"
             tools:text="Dra. Sofía Reyes · Consulta concluida" />
 
-        <TextView
-            android:id="@+id/txtAccionRecetaItem"
+        <!-- Enlace a la pantalla Información del diagnóstico de esta consulta -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetalleDiagnostico"
+            style="@style/SaludCampus.BotonEnlace"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Descargar receta ↓"
-            android:textColor="@color/color_enlace"
-            android:textSize="13sp"
-            android:textStyle="bold"
+            android:layout_marginTop="4dp"
+            android:text="@string/item_detalle_diagnostico"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtMedicoDiagnosticoItem" />
+            app:layout_constraintTop_toBottomOf="@id/txtMedico" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </com.google.android.material.card.MaterialCardView>
-    

@@ -3,7 +3,6 @@ package com.example.servicios_medicos.vista
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.MenuItem
 import android.view.View
 import android.widget.ImageButton
 import android.widget.TextView
@@ -16,19 +15,16 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.servicios_medicos.R
-import com.example.servicios_medicos.adapters.requisitoAdapter
-import com.example.servicios_medicos.modelo.dataDetalleCampaniaJN
+import com.example.servicios_medicos.adaptador.clsRequisitosAdaptadorJN
+import com.example.servicios_medicos.Data.dataDetalleCampaniaJN
 import com.example.servicios_medicos.presentador.clsDetalleCampaniaPresentadorN
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.navigation.NavigationBarView
 
 class DetalleCampaniaActivityN : AppCompatActivity() {
 
     private lateinit var btnRegresar: ImageButton
-    private lateinit var btnCompartir: ImageButton
 
     private lateinit var txtCategoria: TextView
     private lateinit var txtNombreCampania: TextView
@@ -41,12 +37,11 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
     private lateinit var txtDescripcion: TextView
     private lateinit var rvRequisitos: RecyclerView
-    private lateinit var adapterRequisitos: requisitoAdapter
+    private lateinit var adapterRequisitos: clsRequisitosAdaptadorJN
 
     private lateinit var txtAntesAcudir: TextView
     private lateinit var txtDespuesAplicacion: TextView
     private lateinit var btnDescargarInfografia: MaterialButton
-    private lateinit var bnvNavegacion: BottomNavigationView
 
     private lateinit var presentador: clsDetalleCampaniaPresentadorN
     private var campaniaActual: dataDetalleCampaniaJN? = null
@@ -64,24 +59,7 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             }
         })
 
-        enlazarVistas()
-        configurarListeners()
-
-        presentador = clsDetalleCampaniaPresentadorN(this)
-
-        val token = intent.getStringExtra("token") ?: ""
-        val idCampania = intent.getIntExtra("id_campania", 0)
-
-        if (token.isNotEmpty() && idCampania > 0) {
-            presentador.cargarDetalleCampania(token, idCampania)
-        } else {
-            mostrarError("No se recibieron los datos de la campaña")
-        }
-    }
-
-    private fun enlazarVistas() {
         btnRegresar = findViewById(R.id.btnRegresar)
-        btnCompartir = findViewById(R.id.btnCompartir)
 
         txtCategoria = findViewById(R.id.txtCategoria)
         txtNombreCampania = findViewById(R.id.txtNombreCampania)
@@ -95,16 +73,29 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
         txtDescripcion = findViewById(R.id.txtDescripcion)
         rvRequisitos = findViewById(R.id.rvRequisitos)
         rvRequisitos.layoutManager = LinearLayoutManager(this)
-        adapterRequisitos = requisitoAdapter(emptyList())
+        adapterRequisitos = clsRequisitosAdaptadorJN(emptyList())
         rvRequisitos.adapter = adapterRequisitos
 
         txtAntesAcudir = findViewById(R.id.txtAntesAcudir)
         txtDespuesAplicacion = findViewById(R.id.txtDespuesAplicacion)
         btnDescargarInfografia = findViewById(R.id.btnDescargarInfografia)
-        bnvNavegacion = findViewById(R.id.bnvNavegacion)
 
-        bnvNavegacion.selectedItemId = R.id.nav_campanias
+
+
+        presentador = clsDetalleCampaniaPresentadorN(this)
+        configurarListeners()
+
+        val token = intent.getStringExtra("token") ?: ""
+        val idCampania = intent.getIntExtra("id_campania", 0)
+
+        if (token.isNotEmpty() && idCampania > 0) {
+            presentador.cargarDetalleCampania(token, idCampania)
+        } else {
+            mostrarError("No se recibieron los datos de la campaña")
+        }
     }
+
+
 
     private fun configurarListeners() {
         btnRegresar.setOnClickListener(object : View.OnClickListener {
@@ -113,24 +104,8 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             }
         })
 
-        btnCompartir.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val c = campaniaActual
-                if (c != null) {
-                    val textoCompartir = "${c.titulo}\n" +
-                            "Fechas: ${formatearFechasDetalle(c.fechaInicio, c.fechaFin)}\n" +
-                            "Horario: ${c.horario}\n" +
-                            "Lugar: ${c.lugar}\n\n" +
-                            c.descripcion
 
-                    val intentCompartir = Intent(Intent.ACTION_SEND)
-                    intentCompartir.type = "text/plain"
-                    intentCompartir.putExtra(Intent.EXTRA_SUBJECT, c.titulo)
-                    intentCompartir.putExtra(Intent.EXTRA_TEXT, textoCompartir)
-                    startActivity(Intent.createChooser(intentCompartir, "Compartir campaña"))
-                }
-            }
-        })
+
 
         btnDescargarInfografia.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
@@ -148,20 +123,11 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             }
         })
 
-        bnvNavegacion.setOnItemSelectedListener(object : NavigationBarView.OnItemSelectedListener {
-            override fun onNavigationItemSelected(item: MenuItem): Boolean {
-                if (item.itemId == R.id.nav_campanias) {
-                    finish()
-                    return true
-                }
-                return false
-            }
-        })
+
     }
 
     fun mostrarCargando(cargando: Boolean) {
         btnDescargarInfografia.isEnabled = !cargando
-        btnCompartir.isEnabled = !cargando
     }
 
     fun mostrarDetalleCampania(detalle: dataDetalleCampaniaJN) {
