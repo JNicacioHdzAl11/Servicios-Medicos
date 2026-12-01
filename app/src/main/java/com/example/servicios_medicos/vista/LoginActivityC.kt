@@ -1,11 +1,13 @@
 package com.example.servicios_medicos.vista
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.WindowInsetsCompat
@@ -24,6 +26,18 @@ class LoginActivityC : AppCompatActivity() {
     private lateinit var presentador: clsLoginPresentadorC
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        val prefs = getSharedPreferences("config_doctora_jm", Context.MODE_PRIVATE)
+        val modoOscuroActivo = prefs.getBoolean("modo_oscuro", false)
+        val modoDeseado = if (modoOscuroActivo) {
+            AppCompatDelegate.MODE_NIGHT_YES
+        } else {
+            AppCompatDelegate.MODE_NIGHT_NO
+        }
+        if (AppCompatDelegate.getDefaultNightMode() != modoDeseado) {
+            AppCompatDelegate.setDefaultNightMode(modoDeseado)
+        }
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_login_c)
@@ -137,6 +151,36 @@ class LoginActivityC : AppCompatActivity() {
             val intent = Intent(
                 this,
                 EnfermeraMainActivityJ::class.java
+            )
+
+            intent.putExtra("id_usuario", usuario.idUsuario)
+            intent.putExtra("identificador", usuario.identificador)
+            intent.putExtra("correo", usuario.correo)
+            intent.putExtra("token", usuario.token)
+
+            startActivity(intent)
+            finish()
+
+        } else if (rol.equals("doctora", ignoreCase = true)) {
+
+            val intent = Intent(
+                this,
+                DoctoraMainActivityJM::class.java
+            )
+
+            intent.putExtra("id_usuario", usuario.idUsuario)
+            intent.putExtra("identificador", usuario.identificador)
+            intent.putExtra("correo", usuario.correo)
+            intent.putExtra("token", usuario.token)
+
+            startActivity(intent)
+            finish()
+
+        } else if (rol.equals("doctora", ignoreCase = true)) {
+
+            val intent = Intent(
+                this,
+                DoctoraMainActivityJM::class.java
             )
 
             intent.putExtra("id_usuario", usuario.idUsuario)
