@@ -57,6 +57,7 @@ class ConfiguracionDoctoraActivityJM : AppCompatActivity() {
             }
         )
 
+
         token = intent.getStringExtra("token").orEmpty()
         if (token.isBlank()) {
             mostrarError("Necesitas iniciar sesión")
