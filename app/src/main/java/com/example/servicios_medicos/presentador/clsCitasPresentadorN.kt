@@ -59,7 +59,8 @@ class clsCitasPresentadorN(private val vista: CitasFragmentN) {
 
     private fun mostrarSemana() { // manda a la vista el mes, los 7 dias y el dia marcado
         val dias = modelo.armarDiasDeLaSemana(lunesSemana)
-        val mes = SimpleDateFormat("MMMM yyyy", Locale("es", "MX")).format(lunesSemana.time)
+        val jueves = modelo.moverDias(lunesSemana, 3)
+        val mes = SimpleDateFormat("MMMM yyyy", Locale("es", "MX")).format(jueves.time)
         vista.mostrarSemana(mes.substring(0, 1).uppercase() + mes.substring(1), dias)
         var diaMarcado = -1
         for (i in 0 until dias.size) {
