@@ -5,34 +5,61 @@ import com.example.servicios_medicos.Data.dataContactoEmergenciaC
 import com.example.servicios_medicos.Data.dataOperacionRespuestaC
 import com.example.servicios_medicos.Data.dataPerfilRespuestaC
 import com.example.servicios_medicos.Data.dataPreferenciasConfiguracionC
-import com.example.servicios_medicos.network.ApiConfiguracionC
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import com.example.servicios_medicos.network.RetrofitCliente
 import retrofit2.Call
 
 class clsConfiguracionModeloC {
-    private val api = Retrofit.Builder()
-        .baseUrl("https://movil.uthhbola8.com/Servi_medicos/")
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-        .create(ApiConfiguracionC::class.java)
 
     fun obtenerConfiguracion(token: String): Call<dataPerfilRespuestaC> {
-        return api.obtenerConfiguracion("Bearer $token")
+        return RetrofitCliente.apiConfiguracionC.obtenerConfiguracion("Bearer $token")
     }
 
-    fun actualizarContrasena(token: String, actual: String, nueva: String, confirmar: String): Call<dataOperacionRespuestaC> {
-        val datos = dataActualizarContrasenaC(actual, nueva, confirmar)
-        return api.actualizarContrasena("Bearer $token", datos)
+    fun actualizarContrasena(
+        token: String,
+        actual: String,
+        nueva: String,
+        confirmar: String
+    ): Call<dataOperacionRespuestaC> {
+        val datos = dataActualizarContrasenaC(
+            contrasenaActual = actual,
+            contrasenaNueva = nueva,
+            confirmarContrasena = confirmar
+        )
+        return RetrofitCliente.apiConfiguracionC.actualizarContrasena(
+            "Bearer $token",
+            datos
+        )
     }
 
-    fun guardarContacto(token: String, nombre: String, parentesco: String, telefono: String): Call<dataOperacionRespuestaC> {
-        val datos = dataContactoEmergenciaC(nombre, parentesco, telefono)
-        return api.guardarContacto("Bearer $token", datos)
+    fun guardarContacto(
+        token: String,
+        nombreContacto: String,
+        parentesco: String,
+        telefonoContacto: String
+    ): Call<dataOperacionRespuestaC> {
+        val datos = dataContactoEmergenciaC(
+            nombreContacto = nombreContacto,
+            parentesco = parentesco,
+            telefonoContacto = telefonoContacto
+        )
+        return RetrofitCliente.apiConfiguracionC.guardarContacto(
+            "Bearer $token",
+            datos
+        )
     }
 
-    fun guardarPreferencias(token: String, recordatorios: Boolean, campanias: Boolean): Call<dataOperacionRespuestaC> {
-        val datos = dataPreferenciasConfiguracionC(recordatorios, campanias)
-        return api.guardarPreferencias("Bearer $token", datos)
+    fun guardarPreferencias(
+        token: String,
+        recordatoriosCitas: Boolean,
+        avisosCampanias: Boolean
+    ): Call<dataOperacionRespuestaC> {
+        val datos = dataPreferenciasConfiguracionC(
+            recordatoriosCitas = recordatoriosCitas,
+            avisosCampanias = avisosCampanias
+        )
+        return RetrofitCliente.apiConfiguracionC.guardarPreferencias(
+            "Bearer $token",
+            datos
+        )
     }
 }

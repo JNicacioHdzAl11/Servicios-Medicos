@@ -94,6 +94,21 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".vista.DoctoraMainActivityJM"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".vista.ConfiguracionDoctoraActivityJM"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".vista.ExpedienteMedicoAlumActivityJM"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".vista.DetalleDiagnosticoJN"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -38,14 +38,14 @@ class DetalleCitaActivityN : AppCompatActivity() {
             insets
         }
 
-        btnRegresar = findViewById(R.id.ibRegresar)
-        txtTipoCita = findViewById(R.id.tvTipoCita)
-        txtEstadoCita = findViewById(R.id.tvEstadoCita)
-        txtFechaCita = findViewById(R.id.tvFechaCita)
-        txtHorarioCita = findViewById(R.id.tvHorarioCita)
-        txtFolioCita = findViewById(R.id.tvFolioCita)
-        txtMedico = findViewById(R.id.tvMedico)
-        txtConsultorio = findViewById(R.id.tvConsultorio)
+        btnRegresar = findViewById(R.id.btnRegresar)
+        txtTipoCita = findViewById(R.id.txtServicio)
+        txtEstadoCita = findViewById(R.id.txtEstado)
+        txtFechaCita = findViewById(R.id.txtFechaCita)
+        txtHorarioCita = findViewById(R.id.txtHorario)
+        txtFolioCita = findViewById(R.id.txtFolio)
+        txtMedico = findViewById(R.id.txtMedico)
+        txtConsultorio = findViewById(R.id.txtConsultorio)
         btnReprogramarCita = findViewById(R.id.btnReprogramarCita)
         btnCancelarCita = findViewById(R.id.btnCancelarCita)
 
