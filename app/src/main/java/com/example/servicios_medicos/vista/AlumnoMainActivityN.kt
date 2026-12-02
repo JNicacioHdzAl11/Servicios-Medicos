@@ -38,13 +38,13 @@ class AlumnoMainActivityN : AppCompatActivity() {
                     cargarFragmento(InicioAlumnoFragmentN())
                     true
                 }
-                R.id.nav_expediente -> {
-                    val intent = Intent(this, ExpedienteAlumnoActivityJM::class.java)
-                    // Si necesitas pasar el token o matrícula que recibió AlumnoMainActivityN:
-                    intent.putExtras(this.intent)
-                    startActivity(intent)
+                R.id.nav_citas -> {
+                    cargarFragmento(CitasFragmentN()) // <-- Ajusta el nombre si tu Fragment se llama distinto (ej. citasAlumnoN)
                     true
                 }
+                R.id.nav_expediente -> {
+                    cargarFragmento(expedienteAlumnoJ())
+                    true                }
                 R.id.nav_campanias -> {
                     cargarFragmento(campanias_jn())
                     true

@@ -1,18 +1,18 @@
 package com.example.servicios_medicos.presentador
 
-import com.example.servicios_medicos.modelo.dataRecetaJM
-import com.example.servicios_medicos.modelo.MedicamentoRecetaJM
-import com.example.servicios_medicos.modelo.clsRecetaModeloJM
+
 import com.example.servicios_medicos.vista.RecetaActivityJM
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+
 class clsRecetaPresentadorJM(private val vista: RecetaActivityJM) {
-    private val modelo = clsRecetaModeloJM()
-    private var token = ""
-    private var idConsulta = 0
+
+/*
     private var medicamentos: MutableList<MedicamentoRecetaJM> = mutableListOf()
+*//*
+
 
     fun iniciarPantalla(
         tokenSesion: String?,
@@ -147,4 +147,5 @@ class clsRecetaPresentadorJM(private val vista: RecetaActivityJM) {
             vista.mostrarMedicamentoActual(medicamentos.last())
         }
     }
+*/
 }

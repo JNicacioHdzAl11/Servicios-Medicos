@@ -104,12 +104,14 @@
                         android:layout_width="64dp"
                         android:layout_height="64dp"
                         android:background="@color/color_fondo_azul_claro"
+                        android:padding="8dp"
                         android:contentDescription="@string/comun_cd_foto_perfil"
-                        android:scaleType="centerCrop"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_usuario"
+                        app:tint="@color/color_enlace"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:shapeAppearanceOverlay="@style/SaludCampus.FormaAvatar"
-                        tools:src="@drawable/ic_usuario" />
+                        app:shapeAppearanceOverlay="@style/SaludCampus.FormaAvatar" />
 
                     <TextView
                         android:id="@+id/txtNombreAlumno"
