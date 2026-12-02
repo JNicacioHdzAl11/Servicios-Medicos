@@ -272,6 +272,56 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtLabelCuatrimestre" />
 
+        <!-- Campo: número telefónico -->
+        <TextView
+            android:id="@+id/tvLabelTelefono"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/etTelefono"
+            android:text="@string/crear_cuenta_label_telefono"
+            android:textColor="@color/color_texto_label"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spnCuatrimestre" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTelefono"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:boxBackgroundColor="@color/color_campo_fondo"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="@color/selector_campo_borde"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintEnabled="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLabelTelefono"
+            app:startIconDrawable="@drawable/ic_telefono"
+            app:startIconTint="@color/color_icono">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/crear_cuenta_hint_telefono"
+                android:importantForAutofill="yes"
+                android:inputType="phone"
+                android:maxLength="10"
+                android:maxLines="1"
+                android:textColor="@color/color_texto_principal"
+                android:textColorHint="@color/color_texto_secundario"
+                android:textSize="15sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Campo: correo institucional -->
         <TextView
             android:id="@+id/tvLabelCorreo"
@@ -284,7 +334,7 @@
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spnCuatrimestre" />
+            app:layout_constraintTop_toBottomOf="@id/tilTelefono" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCorreo"

@@ -21,6 +21,7 @@ class CrearCuentaActivityC : AppCompatActivity() {
 
     private lateinit var etNombre: TextInputEditText
     private lateinit var etMatricula: TextInputEditText
+    private lateinit var etTelefono: TextInputEditText
     private lateinit var etCorreo: TextInputEditText
     private lateinit var etContrasena: TextInputEditText
     private lateinit var etConfirmarContrasena: TextInputEditText
@@ -65,6 +66,7 @@ class CrearCuentaActivityC : AppCompatActivity() {
 
         etNombre = findViewById(R.id.etNombre)
         etMatricula = findViewById(R.id.etMatricula)
+        etTelefono = findViewById(R.id.etTelefono)
         etCorreo = findViewById(R.id.etCorreo)
         etContrasena = findViewById(R.id.etContrasena)
         etConfirmarContrasena = findViewById(R.id.etConfirmarContrasena)
@@ -106,6 +108,7 @@ class CrearCuentaActivityC : AppCompatActivity() {
 
                     val nombre = etNombre.text.toString()
                     val matricula = etMatricula.text.toString()
+                    val telefono = etTelefono.text.toString().trim()
                     val correo = etCorreo.text.toString()
                     val contrasena = etContrasena.text.toString()
                     val confirmar = etConfirmarContrasena.text.toString()
@@ -117,6 +120,10 @@ class CrearCuentaActivityC : AppCompatActivity() {
                     if (carrera == null || grupo == null || cuatrimestre == null) {
 
                         mostrarError("Selecciona los campos académicos")
+                        return
+                    }
+                    if (telefono.isNotEmpty() && !telefono.matches(Regex("[0-9]{10}"))) {
+                        etTelefono.error = "El teléfono debe tener 10 dígitos"
                         return
                     }
 
@@ -146,6 +153,7 @@ class CrearCuentaActivityC : AppCompatActivity() {
                         carrera.id,
                         grupo.id,
                         cuatrimestre.id,
+                        if (telefono.isEmpty()) null else telefono,
                         if (curp.isEmpty()) null else curp,
                         if (nss.isEmpty()) null else nss,
                         edad,

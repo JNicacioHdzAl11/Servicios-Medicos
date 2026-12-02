@@ -27,4 +27,5 @@ object RetrofitCliente {
 
     val apiCampanias: ApiCampania =
         retrofit.create(ApiCampania::class.java)
+
 }

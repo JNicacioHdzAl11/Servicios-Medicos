@@ -55,6 +55,7 @@ class clsCrearCuentaPresentadorC(private val vista: CrearCuentaActivityC) {
         idArea: Int,
         idGrupo: Int,
         idCuatrimestre: Int,
+        telefono: String? = null,
         curp: String? = null,
         nss: String? = null,
         edad: Int? = null,
@@ -88,6 +89,11 @@ class clsCrearCuentaPresentadorC(private val vista: CrearCuentaActivityC) {
         if (nombre.trim().split(Regex("\\s+")).size < 2) {
 
             vista.mostrarError("Escribe tu nombre y apellido paterno")
+            return
+        }
+        if (!telefono.isNullOrBlank() && !telefono.matches(Regex("[0-9]{10}"))) {
+
+            vista.mostrarError("El teléfono debe tener 10 dígitos")
             return
         }
 
@@ -124,6 +130,7 @@ class clsCrearCuentaPresentadorC(private val vista: CrearCuentaActivityC) {
                     idArea,
                     idGrupo,
                     idCuatrimestre,
+                    telefono?.trim(),
                     curp,
                     nss,
                     edad,

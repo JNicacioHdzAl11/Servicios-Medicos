@@ -1,12 +1,16 @@
 package com.example.servicios_medicos.network
 
+import com.example.servicios_medicos.Data.dataActualizarPerfilN
+import com.example.servicios_medicos.Data.dataActualizarPerfilResponseN
 import com.example.servicios_medicos.Data.dataDetalleDiagnosticoResponseJN
 import com.example.servicios_medicos.Data.dataExpedienteResponseJ
 import com.example.servicios_medicos.Data.dataHistorialConsultasResponseJ
 import com.example.servicios_medicos.Data.dataPerfilJN
 import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.POST
 import retrofit2.http.Query
 
 interface ApiServiceExpediente {
@@ -31,4 +35,10 @@ interface ApiServiceExpediente {
         @Header("Authorization") token: String,
         @Query("id_consulta") idConsulta: Int
     ): Response<dataDetalleDiagnosticoResponseJN>
+
+    @POST("expediente/actualizar_datos.php")
+    suspend fun actualizarDatosAlumno(
+        @Header("Authorization") authorization: String,
+        @Body datos: dataActualizarPerfilN
+    ): Response<dataActualizarPerfilResponseN>
 }

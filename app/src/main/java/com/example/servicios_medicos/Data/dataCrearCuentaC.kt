@@ -11,6 +11,7 @@ data class dataCrearCuentaC(
     val id_area: Int,
     val id_grupo: Int,
     val id_cuatrimestre: Int,
+    val telefono: String? = null,
     val curp: String? = null,
     val nss: String? = null,
     val edad: Int? = null,

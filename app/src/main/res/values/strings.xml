@@ -451,4 +451,17 @@
     <string name="diagnostico_formato_fecha_consulta">Consulta del %1$s</string>
     <string name="diagnostico_formato_matricula">Matrícula %1$s</string>
     <string name="diagnostico_formato_folio_receta">Receta %1$s</string>
+
+    <string name="crear_cuenta_label_telefono">Número telefónico</string>
+    <string name="crear_cuenta_hint_telefono">Ej. 7711234567</string>
+
+    !--  Editar perfil (alumno)  -->
+    <string name="editar_perfil_titulo">Editar perfil</string>
+    <string name="editar_perfil_telefono_titulo">Teléfono de contacto</string>
+    <string name="editar_perfil_telefono_hint">10 dígitos</string>
+    <string name="editar_perfil_telefono_ayuda">Ingresa tu número celular a 10 dígitos</string>
+    <string name="editar_perfil_guardar_cambios">Guardar cambios</string>
+    <string name="editar_perfil_cancelar">Cancelar</string>
+
+
 </resources>

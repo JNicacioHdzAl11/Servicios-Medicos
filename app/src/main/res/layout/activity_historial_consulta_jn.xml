@@ -7,10 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_fondo_secundario"
-    android:theme="@style/Theme.Material3.Light.NoActionBar"
     tools:context=".vista.HistorialConsultaJN">
 
-    <!-- Barra superior: misma que Mi expediente -->
+    <!-- Barra superior: igual que Información de diagnóstico -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clEncabezado"
         android:layout_width="0dp"
@@ -39,12 +38,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="56dp"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/historial_titulo"
             android:textColor="@color/color_texto_principal"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -75,39 +74,11 @@
         android:paddingBottom="20dp"
         android:scrollbars="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/vDivisorNavegacion"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vDivisorEncabezado"
         tools:itemCount="5"
-        tools:listitem="@layout/item_consulta_historial_alumno" />
-
-    <!-- Navegación inferior del alumno (Expediente activo) -->
-    <View
-        android:id="@+id/vDivisorNavegacion"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:background="@color/color_borde"
-        app:layout_constraintBottom_toTopOf="@id/bnvNavegacion"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bnvNavegacion"
-        style="@style/Widget.Material3.BottomNavigationView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/color_fondo"
-        app:elevation="0dp"
-        app:itemActiveIndicatorStyle="@style/SaludCampus.IndicadorNavegacion"
-        app:itemIconTint="@color/selector_nav_item"
-        app:itemTextAppearanceActive="@style/SaludCampus.TextoNavegacion.Activo"
-        app:itemTextAppearanceInactive="@style/SaludCampus.TextoNavegacion"
-        app:itemTextColor="@color/selector_nav_item"
-        app:labelVisibilityMode="labeled"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/menu_navegacion_alumno_expediente" />
+        tools:listitem="@layout/item_consulta" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

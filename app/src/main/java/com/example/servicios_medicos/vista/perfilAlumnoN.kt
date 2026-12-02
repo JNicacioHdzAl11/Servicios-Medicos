@@ -10,12 +10,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
-import com.example.servicios_medicos.R
 import com.example.servicios_medicos.Data.PerfilData
+import com.example.servicios_medicos.R
 import com.example.servicios_medicos.presentador.clsPerfilPresentadorJM
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.bottomnavigation.BottomNavigationView
-
+import com.google.android.material.button.MaterialButton
 
 class perfilAlumnoN : Fragment() {
 
@@ -34,7 +33,6 @@ class perfilAlumnoN : Fragment() {
     private lateinit var txtCorreo: TextView
     private lateinit var txtContactoNombre: TextView
     private lateinit var txtContactoTelefono: TextView
-    private lateinit var btnCerrarSesion: MaterialButton
 
     private lateinit var presentador: clsPerfilPresentadorJM
 
@@ -64,7 +62,6 @@ class perfilAlumnoN : Fragment() {
         txtCorreo = view.findViewById(R.id.txtCorreo)
         txtContactoNombre = view.findViewById(R.id.txtContactoNombre)
         txtContactoTelefono = view.findViewById(R.id.txtContactoTelefono)
-        btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion)
 
         presentador = clsPerfilPresentadorJM(this)
 
@@ -84,6 +81,20 @@ class perfilAlumnoN : Fragment() {
         } else {
             mostrarError("No se recibió token de sesión")
         }
+    }
+
+    private fun configurarListeners() {
+        btnRegresar.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                if (parentFragmentManager.backStackEntryCount > 0) {
+                    parentFragmentManager.popBackStack()
+                } else {
+                    val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
+                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
+                }
+            }
+        })
+
         btnAjustes.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
                 val destino = Intent(requireContext(), ConfiguracionActivityC::class.java)
@@ -92,36 +103,30 @@ class perfilAlumnoN : Fragment() {
                 startActivity(destino)
             }
         })
-    }
 
-    private fun configurarListeners() {
-        btnRegresar.setOnClickListener {
-            if (parentFragmentManager.backStackEntryCount > 0) {
-                parentFragmentManager.popBackStack()
-            } else {
-                val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
-                bnvNavegacion?.selectedItemId = R.id.nav_inicio
+        btnEditarDatos.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                val telLimpio = txtTelefono.text.toString().replace("No registrado", "").trim()
+
+                val bundle = Bundle()
+                bundle.putString("nombre_actual", txtNombreAlumno.text.toString())
+                bundle.putString("matricula_actual", txtMatricula.text.toString())
+                bundle.putString("edad_actual", txtEdad.text.toString())
+                bundle.putString("correo_actual", txtCorreo.text.toString())
+                bundle.putString("telefono_actual", telLimpio)
+
+                val fragmentoEditar = EditarPerfilAlumnoN()
+                fragmentoEditar.arguments = bundle
+
+                val contenedorId = (view?.parent as? ViewGroup)?.id ?: return
+                parentFragmentManager.beginTransaction()
+                    .replace(contenedorId, fragmentoEditar)
+                    .addToBackStack(null)
+                    .commit()
             }
-        }
-
-        btnAjustes.setOnClickListener {
-            val destino = Intent(requireContext(), ConfiguracionActivityC::class.java)
-            destino.putExtra("token", requireActivity().intent.getStringExtra("token"))
-            destino.putExtra("correo", requireActivity().intent.getStringExtra("correo"))
-            startActivity(destino)
-        }
-
-        btnEditarDatos.setOnClickListener {
-            // Pantalla o diálogo para editar teléfono / contacto de emergencia
-        }
-
-        btnCerrarSesion.setOnClickListener {
-            val destino = Intent(requireContext(), LoginActivityC::class.java)
-            destino.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(destino)
-            requireActivity().finish()
-        }
+        })
     }
+
     private fun configurarBotonAtras() {
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
@@ -136,25 +141,38 @@ class perfilAlumnoN : Fragment() {
 
     fun mostrarCargando(cargando: Boolean) {
         btnEditarDatos.isEnabled = !cargando
-        btnCerrarSesion.isEnabled = !cargando
     }
 
     fun mostrarDatosPerfil(perfil: PerfilData) {
-        txtNombreAlumno.text = perfil.nombreCompleto
-        txtMatricula.text = "Matrícula ${perfil.matricula}"
+        txtNombreAlumno.text = perfil.nombreCompleto ?: ""
+        txtMatricula.text = "Matrícula ${perfil.matricula ?: ""}"
         txtTipoCuenta.text = "Alumno · Cuenta institucional"
 
-        txtCarrera.text = perfil.area
-        txtGrupo.text = "${perfil.cuatrimestre}${perfil.grupo}"
-        txtTurno.text = "Matutino"
-        txtSemestre.text = "${perfil.cuatrimestre}° Cuatrimestre"
+        val areaSegura: String? = perfil.area
+        txtCarrera.text = if (!areaSegura.isNullOrBlank()) areaSegura else "-"
 
-        txtEdad.text = if (perfil.edad.isNotEmpty()) "${perfil.edad} años" else "-"
-        txtTelefono.text = perfil.telefono
-        txtCorreo.text = perfil.correo
+        val grupoSeguro: String? = perfil.grupo
+        txtGrupo.text = if (perfil.cuatrimestre > 0 && !grupoSeguro.isNullOrBlank()) {
+            "${perfil.cuatrimestre}$grupoSeguro"
+        } else if (!grupoSeguro.isNullOrBlank()) {
+            grupoSeguro
+        } else {
+            "-"
+        }
+
+        txtTurno.text = "Matutino"
+        txtSemestre.text = if (perfil.cuatrimestre > 0) "${perfil.cuatrimestre}° Cuatrimestre" else "-"
+
+        val edadSegura: String? = perfil.edad
+        txtEdad.text = if (!edadSegura.isNullOrBlank()) "$edadSegura años" else "-"
+
+        val telefonoSeguro: String? = perfil.telefono
+        txtTelefono.text = if (!telefonoSeguro.isNullOrBlank()) telefonoSeguro else "No registrado"
+
+        txtCorreo.text = perfil.correo ?: ""
 
         val contacto = perfil.contactoEmergencia
-        if (contacto != null && contacto.nombre.isNotEmpty()) {
+        if (contacto != null && !contacto.nombre.isNullOrBlank()) {
             txtContactoNombre.text = "${contacto.nombre} · ${contacto.parentesco}"
             txtContactoTelefono.text = contacto.telefono
         } else {
@@ -165,5 +183,13 @@ class perfilAlumnoN : Fragment() {
 
     fun mostrarError(mensaje: String) {
         Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val token = requireActivity().intent.getStringExtra("token") ?: ""
+        if (token.isNotEmpty()) {
+            presentador.cargarPerfil(token)
+        }
     }
 }

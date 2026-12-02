@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/diagnostico_fondo"
-    tools:context=".vista.DetalleDiagnosticoActivity">
+    tools:context=".vista.DetalleDiagnosticoJN">
 
     <!-- Barra superior -->
     <androidx.constraintlayout.widget.ConstraintLayout

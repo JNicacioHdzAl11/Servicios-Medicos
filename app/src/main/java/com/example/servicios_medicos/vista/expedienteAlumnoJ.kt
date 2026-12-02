@@ -25,6 +25,7 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
 
     private lateinit var btnRegresar: ImageButton
     private lateinit var btnAjustes: ImageButton
+    private lateinit var btnVerHistorial: TextView
 
     private lateinit var txtNombreAlumno: TextView
     private lateinit var txtMatriculaActualizacion: TextView
@@ -71,6 +72,7 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
     private fun enlazarVistas(view: View) {
         btnRegresar = view.findViewById(R.id.btnRegresar)
         btnAjustes = view.findViewById(R.id.btnAjustes)
+        btnVerHistorial = view.findViewById(R.id.btnVerHistorial)
 
         txtNombreAlumno = view.findViewById(R.id.txtNombreAlumno)
         txtMatriculaActualizacion = view.findViewById(R.id.txtMatriculaActualizacion)
@@ -102,6 +104,13 @@ class expedienteAlumnoJ : Fragment(), clsConsultaAdaptadorJN.OnConsultaClickList
             destino.putExtra("correo", requireActivity().intent.getStringExtra("correo"))
             startActivity(destino)
         }
+        btnVerHistorial.setOnClickListener {
+            val intent = Intent(requireContext(), HistorialConsultaJN::class.java).apply {
+                putExtra("token", requireActivity().intent.getStringExtra("token"))
+            }
+            startActivity(intent)
+        }
+
     }
     private fun configurarBotonAtras() {
         requireActivity().onBackPressedDispatcher.addCallback(
