@@ -362,11 +362,27 @@
                         android:text=""
                         android:textColor="@color/color_texto_secundario"
                         android:textSize="12sp"
-                        app:layout_constraintBottom_toBottomOf="@id/txtInicialesPaciente"
+                        app:layout_constraintBottom_toTopOf="@id/txtCarreraGrupoEspera"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="@id/txtNombrePaciente"
                         app:layout_constraintTop_toBottomOf="@id/txtNombrePaciente"
                         tools:text="Matrícula 20240128 · 20 años" />
+
+                    <TextView
+                        android:id="@+id/txtCarreraGrupoEspera"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text=""
+                        android:textColor="@color/color_texto_secundario"
+                        android:textSize="12sp"
+                        app:layout_constraintBottom_toBottomOf="@id/txtInicialesPaciente"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtNombrePaciente"
+                        app:layout_constraintTop_toBottomOf="@id/txtMatriculaEdad"
+                        tools:text="Ing. en Sistemas · 5.º cuatrimestre · Grupo A" />
 
                     <TextView
                         android:id="@+id/txtMotivoConsulta"
@@ -381,54 +397,175 @@
                         app:layout_constraintTop_toBottomOf="@id/txtInicialesPaciente"
                         tools:text="Cefalea leve desde esta mañana" />
 
-                    <TextView
-                        android:id="@+id/txtSignosVitalesResumen"
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/clSignosVitales"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:background="@drawable/bg_caja_detalle"
                         android:padding="12dp"
-                        android:text=""
-                        android:textColor="@color/color_texto_secundario"
-                        android:textSize="12sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/txtMotivoConsulta"
-                        tools:text="Presión: 118/78 mmHg · Temp: 36.7 °C · FC: 76 lpm · SpO₂: 98 %" />
+                        app:layout_constraintTop_toBottomOf="@id/txtMotivoConsulta">
 
+                        <TextView
+                            android:id="@+id/txtTituloSignos"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="Signos de enfermería · 09:25"
+                            android:textColor="@color/color_texto_secundario"
+                            android:textSize="12sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/txtEtiquetaPresion"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="8dp"
+                            android:text="Presión"
+                            android:textColor="@color/color_texto_secundario"
+                            android:textSize="12sp"
+                            app:layout_constraintEnd_toStartOf="@id/txtEtiquetaTemperatura"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/txtTituloSignos" />
+
+                        <TextView
+                            android:id="@+id/txtValorPresion"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginEnd="8dp"
+                            android:text=""
+                            android:textColor="@color/color_texto_principal"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:layout_constraintEnd_toStartOf="@id/txtValorTemperatura"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/txtEtiquetaPresion"
+                            tools:text="118/78 mmHg" />
+
+                        <TextView
+                            android:id="@+id/txtEtiquetaTemperatura"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="10dp"
+                            android:text="Temperatura"
+                            android:textColor="@color/color_texto_secundario"
+                            android:textSize="12sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/txtEtiquetaPresion"
+                            app:layout_constraintTop_toBottomOf="@id/txtTituloSignos" />
+
+                        <TextView
+                            android:id="@+id/txtValorTemperatura"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="2dp"
+                            android:text=""
+                            android:textColor="@color/color_texto_principal"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/txtValorPresion"
+                            app:layout_constraintTop_toBottomOf="@id/txtEtiquetaTemperatura"
+                            tools:text="36.7 °C" />
+
+                        <TextView
+                            android:id="@+id/txtEtiquetaFc"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginEnd="8dp"
+                            android:text="Frecuencia cardiaca"
+                            android:textColor="@color/color_texto_secundario"
+                            android:textSize="12sp"
+                            app:layout_constraintEnd_toStartOf="@id/txtEtiquetaSpo2"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/txtValorPresion" />
+
+                        <TextView
+                            android:id="@+id/txtValorFc"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginEnd="8dp"
+                            android:text=""
+                            android:textColor="@color/color_texto_principal"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:layout_constraintEnd_toStartOf="@id/txtValorSpo2"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/txtEtiquetaFc"
+                            tools:text="76 lpm" />
+
+                        <TextView
+                            android:id="@+id/txtEtiquetaSpo2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="12dp"
+                            android:text="SpO₂"
+                            android:textColor="@color/color_texto_secundario"
+                            android:textSize="12sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/txtEtiquetaFc"
+                            app:layout_constraintTop_toBottomOf="@id/txtValorTemperatura" />
+
+                        <TextView
+                            android:id="@+id/txtValorSpo2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="2dp"
+                            android:text=""
+                            android:textColor="@color/color_texto_principal"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/txtValorFc"
+                            app:layout_constraintTop_toBottomOf="@id/txtEtiquetaSpo2"
+                            tools:text="98 %" />
+
+                        <TextView
+                            android:id="@+id/txtSignosVitalesResumen"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/txtValorFc" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Botón azul "Ver expediente" con flecha y estilo de la imagen 1 -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAbrirExpedienteAlumno"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="12dp"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="14dp"
+                        android:backgroundTint="@color/color_enlace"
+                        android:gravity="center"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="Ver expediente"
                         android:textAllCaps="false"
-                        android:textColor="@color/color_enlace"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        app:cornerRadius="10dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/txtSignosVitalesResumen"
-                        app:strokeColor="@color/color_enlace"
-                        app:strokeWidth="1dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnVerExpedienteAlumno"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="8dp"
-                        android:backgroundTint="@color/color_enlace"
-                        android:text="Terminar consulta"
-                        android:textAllCaps="false"
                         android:textColor="@color/color_fondo"
-                        android:textSize="14sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
-                        app:cornerRadius="10dp"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_flecha_izquierda"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconTint="@color/color_fondo"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/btnAbrirExpedienteAlumno" />
+                        app:layout_constraintTop_toBottomOf="@id/clSignosVitales" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import com.example.servicios_medicos.R
 import com.example.servicios_medicos.presentador.clsInicioDoctoraPresentadorJM
@@ -25,7 +26,12 @@ class InicioDoctoraFragmentJM : Fragment() {
     private lateinit var txtInicialesPaciente: TextView
     private lateinit var txtNombrePaciente: TextView
     private lateinit var txtMatriculaEdad: TextView
+    private lateinit var txtCarreraGrupoEspera: TextView
     private lateinit var txtMotivoConsulta: TextView
+    private lateinit var txtValorPresion: TextView
+    private lateinit var txtValorTemperatura: TextView
+    private lateinit var txtValorFc: TextView
+    private lateinit var txtValorSpo2: TextView
     private lateinit var txtSignosVitalesResumen: TextView
     private lateinit var cvProxima1: MaterialCardView
     private lateinit var txtProxima1: TextView
@@ -35,10 +41,10 @@ class InicioDoctoraFragmentJM : Fragment() {
     private lateinit var txtProxima2: TextView
     private lateinit var txtDetalleProxima2: TextView
     private lateinit var txtHoraProxima2: TextView
-    private lateinit var btnAbrirExpedienteAlumno: MaterialButton
-    private lateinit var btnTerminarConsulta: MaterialButton
+    private lateinit var btnVerExpediente: MaterialButton
     private lateinit var btnAjustesDoctora: ImageButton
     private lateinit var presentador: clsInicioDoctoraPresentadorJM
+
     private var token = ""
     private var correo = ""
     private var matriculaEspera = ""
@@ -47,16 +53,16 @@ class InicioDoctoraFragmentJM : Fragment() {
     private val handlerActualizacion = Handler(Looper.getMainLooper())
     private val intervaloActualizacionMs = 5000L
     private val runnableActualizacion = object : Runnable {
-        override fun run() {
+        override fun run() { // actualiza los datos del panel en silencio cada intervalo
             if (isAdded && view != null && ::presentador.isInitialized) {
                 refrescoSilencioso = true
-                presentador.cargarInicioDoctora()
+                presentador.cargarDatosInicio()
             }
             handlerActualizacion.postDelayed(this, intervaloActualizacionMs)
         }
     }
 
-    override fun onCreateView(
+    override fun onCreateView( // carga el diseño de la pantalla de inicio de la doctora
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -64,7 +70,7 @@ class InicioDoctoraFragmentJM : Fragment() {
         return inflater.inflate(R.layout.fragment_inicio_doctora_jm, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) { // conecta los elementos de la pantalla y arranca el inicio de la doctora
         super.onViewCreated(view, savedInstanceState)
 
         txtSaludoDoctora = view.findViewById(R.id.txtSaludoDoctora)
@@ -75,7 +81,12 @@ class InicioDoctoraFragmentJM : Fragment() {
         txtInicialesPaciente = view.findViewById(R.id.txtInicialesPaciente)
         txtNombrePaciente = view.findViewById(R.id.txtNombrePaciente)
         txtMatriculaEdad = view.findViewById(R.id.txtMatriculaEdad)
+        txtCarreraGrupoEspera = view.findViewById(R.id.txtCarreraGrupoEspera)
         txtMotivoConsulta = view.findViewById(R.id.txtMotivoConsulta)
+        txtValorPresion = view.findViewById(R.id.txtValorPresion)
+        txtValorTemperatura = view.findViewById(R.id.txtValorTemperatura)
+        txtValorFc = view.findViewById(R.id.txtValorFc)
+        txtValorSpo2 = view.findViewById(R.id.txtValorSpo2)
         txtSignosVitalesResumen = view.findViewById(R.id.txtSignosVitalesResumen)
         cvProxima1 = view.findViewById(R.id.cvProxima1)
         txtProxima1 = view.findViewById(R.id.txtProxima1)
@@ -85,8 +96,7 @@ class InicioDoctoraFragmentJM : Fragment() {
         txtProxima2 = view.findViewById(R.id.txtProxima2)
         txtDetalleProxima2 = view.findViewById(R.id.txtDetalleProxima2)
         txtHoraProxima2 = view.findViewById(R.id.txtHoraProxima2)
-        btnAbrirExpedienteAlumno = view.findViewById(R.id.btnAbrirExpedienteAlumno)
-        btnTerminarConsulta = view.findViewById(R.id.btnVerExpedienteAlumno)
+        btnVerExpediente = view.findViewById(R.id.btnAbrirExpedienteAlumno)
         btnAjustesDoctora = view.findViewById(R.id.btnConfiguracion)
 
         token = arguments?.getString("token")
@@ -95,89 +105,86 @@ class InicioDoctoraFragmentJM : Fragment() {
             ?: requireActivity().intent.getStringExtra("correo").orEmpty()
 
         configurarListeners()
+        configurarBotonAtras()
 
         presentador = clsInicioDoctoraPresentadorJM(this, requireContext())
         presentador.iniciarPantalla(token)
     }
 
-    private fun configurarListeners() {
+    private fun configurarListeners() { // dice que hacen ver expediente y ajustes de la doctora
+        btnVerExpediente.setOnClickListener {
+            presentador.verExpedienteAlumno(matriculaEspera)
+        }
         btnAjustesDoctora.setOnClickListener {
-            val destino = Intent(requireContext(), ConfiguracionDoctoraActivityJM::class.java)
-            destino.putExtra("token", token)
-            destino.putExtra("correo", correo)
-            startActivity(destino)
-        }
-        btnAbrirExpedienteAlumno.setOnClickListener {
-            if (matriculaEspera.isBlank()) {
-                mostrarError("No hay un paciente en espera para ver su expediente.")
-                return@setOnClickListener
-            }
-            (activity as? DoctoraMainActivityJM)?.abrirExpedienteAlumno(matriculaEspera)
-        }
-        btnTerminarConsulta.setOnClickListener {
-            if (::presentador.isInitialized) {
-                presentador.terminarConsultaActual()
-            }
+            presentador.verConfiguracion()
         }
     }
 
-    override fun onResume() {
+    private fun configurarBotonAtras() { // en inicio el boton atras se maneja desde la actividad o navegacion
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { // se ejecuta al picar atras o hacer el gesto
+            }
+        })
+    }
+
+    override fun onResume() { // carga los datos cada vez que se ve la pantalla
         super.onResume()
         refrescoSilencioso = false
-        if (::presentador.isInitialized) {
-            presentador.iniciarPantalla(token)
-            presentador.cargarInicioDoctora()
-        }
+        presentador.cargarDatosInicio()
         handlerActualizacion.removeCallbacks(runnableActualizacion)
         handlerActualizacion.postDelayed(runnableActualizacion, intervaloActualizacionMs)
     }
 
-    override fun onPause() {
+    override fun onPause() { // detiene el refresco automatico al salir de la pantalla
         super.onPause()
         handlerActualizacion.removeCallbacks(runnableActualizacion)
     }
 
-    fun refrescarPanelAhora() {
+    fun refrescarPanelAhora() { // actualiza los datos del panel al momento
         if (!isAdded || view == null || !::presentador.isInitialized) return
         refrescoSilencioso = false
         handlerActualizacion.removeCallbacks(runnableActualizacion)
-        presentador.cargarInicioDoctora()
+        presentador.cargarDatosInicio()
         handlerActualizacion.postDelayed(runnableActualizacion, intervaloActualizacionMs)
     }
 
-    fun mostrarFechaHoy(fecha: String) {
+    fun mostrarFechaHoy(fecha: String) { // muestra la fecha de hoy
         txtFechaActual.text = fecha
     }
 
-    fun mostrarEncabezadoDoctora(saludo: String, cedula: String, fecha: String) {
-        txtSaludoDoctora.text = saludo.trim()
-        txtCedulaDoctora.text = cedula.trim()
-        txtFechaActual.text = fecha.trim()
+    fun mostrarDoctora(saludo: String, cedula: String, fecha: String) { // muestra el saludo, cedula y fecha de la doctora
+        txtSaludoDoctora.text = saludo
+        txtCedulaDoctora.text = cedula
+        txtFechaActual.text = fecha
     }
 
-    fun mostrarContadores(citasHoy: String, atenciones: String) {
+    fun mostrarResumen(citasHoy: String, atenciones: String) { // muestra las citas de hoy y las consultas realizadas
         txtTotalCitasHoy.text = citasHoy
         txtTotalAtenciones.text = atenciones
     }
 
-    fun mostrarPacienteEnEspera(
+    fun mostrarPacienteEnEspera( // muestra los datos y signos vitales del paciente en espera
         matricula: String,
         iniciales: String,
         nombre: String,
         detalle: String,
         motivo: String,
-        signos: String
+        signos: String,
+        carreraGrupo: String = ""
     ) {
         matriculaEspera = matricula
-        btnAbrirExpedienteAlumno.isEnabled = matricula.isNotBlank()
+        btnVerExpediente.isEnabled = matricula.isNotBlank()
         txtInicialesPaciente.text = iniciales
-        txtNombrePaciente.text = nombre.trim()
-        txtMatriculaEdad.text = detalle.trim()
-        txtMotivoConsulta.text = motivo.trim()
-        txtSignosVitalesResumen.text = signos.trim()
+        txtNombrePaciente.text = nombre
+        txtMatriculaEdad.text = detalle
+        txtCarreraGrupoEspera.text = carreraGrupo
+        txtCarreraGrupoEspera.visibility = if (carreraGrupo.isNotBlank()) View.VISIBLE else View.GONE
+        txtMotivoConsulta.text = motivo
+        txtSignosVitalesResumen.text = signos
+        poblarSignosVitales(signos)
     }
 
-    fun mostrarProximasConsultas(prox1: String, prox2: String) {
+    fun mostrarProximasConsultas(prox1: String, prox2: String) { // muestra las tarjetas de proximas consultas
         poblarTarjetaProxima(
             texto = prox1,
             tarjeta = cvProxima1,
@@ -196,7 +203,55 @@ class InicioDoctoraFragmentJM : Fragment() {
         )
     }
 
-    private fun poblarTarjetaProxima(
+    fun abrirExpediente(matricula: String) { // abre el expediente del alumno en espera
+        (activity as? DoctoraMainActivityJM)?.abrirExpedienteAlumno(matricula)
+    }
+
+    fun abrirConfiguracion() { // abre la pantalla de configuracion de la doctora
+        val intent = Intent(requireContext(), ConfiguracionDoctoraActivityJM::class.java)
+        intent.putExtra("token", token)
+        intent.putExtra("correo", correo)
+        startActivity(intent)
+    }
+
+    fun mostrarMensaje(mensaje: String) { // muestra un aviso a la doctora
+        if (!isAdded || context == null) return
+        if (refrescoSilencioso && mensaje == "Revisa tu conexión a internet e intenta de nuevo.") {
+            return
+        }
+        Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+    }
+
+    private fun poblarSignosVitales(signos: String) { // coloca cada signo vital en su casilla de la cuadricula 2x2
+        val limpio = signos.trim()
+        if (limpio.isEmpty()) {
+            txtValorPresion.text = "—"
+            txtValorTemperatura.text = "—"
+            txtValorFc.text = "—"
+            txtValorSpo2.text = "—"
+            return
+        }
+
+        val segmentos = limpio.split("·").map { it.trim() }
+
+        fun buscarValor(vararg etiquetas: String): String {
+            for (seg in segmentos) {
+                val lower = seg.lowercase()
+                if (etiquetas.any { lower.startsWith(it.lowercase()) }) {
+                    val idx = seg.indexOf(':')
+                    return if (idx >= 0) seg.substring(idx + 1).trim() else seg
+                }
+            }
+            return ""
+        }
+
+        txtValorPresion.text = buscarValor("presión", "presion", "pa").ifEmpty { "—" }
+        txtValorTemperatura.text = buscarValor("temp", "temperatura").ifEmpty { "—" }
+        txtValorFc.text = buscarValor("fc", "frecuencia").ifEmpty { "—" }
+        txtValorSpo2.text = buscarValor("spo", "oxígeno", "oxigeno", "sat").ifEmpty { "—" }
+    }
+
+    private fun poblarTarjetaProxima( // separa y llena nombre, detalle y hora de cada proxima consulta
         texto: String,
         tarjeta: MaterialCardView,
         txtNombre: TextView,
@@ -235,13 +290,5 @@ class InicioDoctoraFragmentJM : Fragment() {
             txtDetalle.text = ""
             txtHora.text = ""
         }
-    }
-
-    fun mostrarError(mensaje: String) {
-        if (!isAdded || context == null) return
-        if (refrescoSilencioso && mensaje == "Revisa tu conexión a internet e intenta de nuevo.") {
-            return
-        }
-        Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
     }
 }
