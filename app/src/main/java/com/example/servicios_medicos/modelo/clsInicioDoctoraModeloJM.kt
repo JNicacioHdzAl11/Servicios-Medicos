@@ -2,67 +2,27 @@ package com.example.servicios_medicos.modelo
 
 import com.example.servicios_medicos.Data.dataInicioDoctoraJM
 import com.example.servicios_medicos.network.RetrofitCliente
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import retrofit2.Response
-import java.net.HttpURLConnection
-import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 class clsInicioDoctoraModeloJM {
 
-    suspend fun obtenerInicioDoctora(token: String): Response<dataInicioDoctoraJM> {
+    suspend fun obtenerInicioDoctora(token: String): Response<dataInicioDoctoraJM> { // pide a la api los datos de inicio de la doctora
         val tokenLimpio = token.removePrefix("Bearer ").trim()
         return RetrofitCliente.apiDoctoraJM.obtenerInicioDoctora("Bearer $tokenLimpio")
     }
 
-    suspend fun marcarCitaCompletada(
-        token: String,
-        matricula: String,
-        fecha: String,
-        hora: String,
-        estado: String = "Completada"
-    ): Boolean = withContext(Dispatchers.IO) {
-        val tokenLimpio = token.removePrefix("Bearer ").trim()
-        val url = URL("https://movil.uthhbola8.com/Servi_medicos/doctora/actualizar_estado_cita.php")
-        val conexion = (url.openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
-            connectTimeout = 10000
-            readTimeout = 10000
-            doOutput = true
-            setRequestProperty("Content-Type", "application/json; charset=UTF-8")
-            setRequestProperty("Accept", "application/json")
-            setRequestProperty("Authorization", "Bearer $tokenLimpio")
-        }
-
-        val cuerpoJson = JSONObject().apply {
-            put("matricula", matricula.trim())
-            put("fecha", fecha.trim())
-            put("hora", hora.trim())
-            put("estado", estado)
-        }.toString()
-
-        conexion.outputStream.use { os ->
-            os.write(cuerpoJson.toByteArray(Charsets.UTF_8))
-        }
-
-        val codigo = conexion.responseCode
-        conexion.disconnect()
-        codigo in 200..299
-    }
-
-    fun armarSaludo(nombreCompleto: String): String {
+    fun armarSaludo(nombreCompleto: String): String { // arma el saludo de la doctora
         val nombre = nombreCompleto.trim()
         if (nombre.isEmpty()) {
             return "Buenos días, Doctora"
         }
-        return "Buenos días,Dra $nombre"
+        return "Buenos días, Dr. $nombre"
     }
 
-    fun formatearCedula(cedula: String): String {
+    fun formatearCedula(cedula: String): String { // da formato al texto de la cedula profesional
         val valor = cedula.trim()
         if (valor.isEmpty()) {
             return "Cédula profesional no registrada"
@@ -70,11 +30,11 @@ class clsInicioDoctoraModeloJM {
         return "Cédula profesional $valor"
     }
 
-    fun formatearContador(cantidad: Int): String {
+    fun formatearContador(cantidad: Int): String { // formatea contadores a dos digitos
         return String.format(Locale.US, "%02d", cantidad)
     }
 
-    fun obtenerInicialesPaciente(nombreEspera: String): String {
+    fun obtenerInicialesPaciente(nombreEspera: String): String { // obtiene las iniciales del paciente en espera
         val partes = nombreEspera.trim().split(" ").filter { it.isNotEmpty() }
         return when {
             partes.size >= 2 -> (partes[0].take(1) + partes[1].take(1)).uppercase()
@@ -83,9 +43,27 @@ class clsInicioDoctoraModeloJM {
         }
     }
 
-    fun obtenerFechaHoy(): String {
-        val formato = SimpleDateFormat("EEEE, d 'de' MMMM", Locale("es", "MX"))
-        val fecha = formato.format(Date())
+    fun armarSignosVitales( // junta los signos vitales disponibles en una sola cadena separada por puntos medios
+        presion: String?,
+        temperatura: String?,
+        frecuenciaCardiaca: String?,
+        saturacionOxigeno: String?
+    ): String {
+        val signosLista = listOfNotNull(
+            presion?.trim()?.takeIf { it.isNotEmpty() }?.let { "Presión: $it" },
+            temperatura?.trim()?.takeIf { it.isNotEmpty() }?.let { "Temp: $it" },
+            frecuenciaCardiaca?.trim()?.takeIf { it.isNotEmpty() }?.let { "FC: $it" },
+            saturacionOxigeno?.trim()?.takeIf { it.isNotEmpty() }?.let { "SpO₂: $it" }
+        )
+        return if (signosLista.isNotEmpty()) {
+            signosLista.joinToString(" · ")
+        } else {
+            "Sin signos vitales registrados"
+        }
+    }
+
+    fun obtenerFechaHoy(): String { // obtiene la fecha de hoy formateada en español de mexico
+        val fecha = SimpleDateFormat("EEEE, d 'de' MMMM", Locale("es", "MX")).format(Date())
         return fecha.substring(0, 1).uppercase() + fecha.substring(1)
     }
 }

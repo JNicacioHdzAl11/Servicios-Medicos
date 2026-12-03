@@ -42,7 +42,7 @@ class DoctoraMainActivityJM : AppCompatActivity() {
 
         if (savedInstanceState == null) {
             cargarFragmento(crearFragmentoInicio())
-            bottomNavDoctora.selectedItemId = R.id.nav_inicio
+            bottomNavDoctora.menu.findItem(R.id.nav_inicio)?.isChecked = true
         }
     }
 
@@ -65,7 +65,12 @@ class DoctoraMainActivityJM : AppCompatActivity() {
         bottomNavDoctora.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_inicio -> {
-                    cargarFragmento(crearFragmentoInicio())
+                    val actual = supportFragmentManager.findFragmentById(R.id.navHostFragmentDoctora)
+                    if (actual is InicioDoctoraFragmentJM) {
+                        actual.refrescarPanelAhora()
+                    } else {
+                        cargarFragmento(crearFragmentoInicio())
+                    }
                     true
                 }
                 R.id.nav_alumnos -> {
