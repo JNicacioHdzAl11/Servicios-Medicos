@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.example.servicios_medicos.modelo.MedicamentoRecetaJM
 import com.example.servicios_medicos.R
-import com.example.servicios_medicos.presentador.clsRecetaPresentadorJM
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView

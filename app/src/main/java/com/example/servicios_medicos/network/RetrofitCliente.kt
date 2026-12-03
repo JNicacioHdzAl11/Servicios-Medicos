@@ -25,6 +25,12 @@ object RetrofitCliente {
     val apiCampanias: ApiCampania =
         retrofit.create(ApiCampania::class.java)
 
+    val apiConfiguracionC: ApiConfiguracionC =
+        retrofit.create(ApiConfiguracionC::class.java)
+
+    val apiServiceExpedienteJM: ApiServiceExpedienteJM =
+        retrofit.create(ApiServiceExpedienteJM::class.java)
+
     val apiDoctoraJM: ApiDoctoraJM =
         retrofit.create(ApiDoctoraJM::class.java)
 }
