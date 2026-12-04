@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agregar a res/values/strings.xml (o copiar este archivo a res/values/) -->
+    <string name="detalle_campania_cd_imagen">Imagen de la campaña</string>
+</resources>
