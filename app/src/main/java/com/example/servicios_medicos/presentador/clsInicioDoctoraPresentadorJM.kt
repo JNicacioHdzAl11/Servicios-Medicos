@@ -75,7 +75,7 @@ class clsInicioDoctoraPresentadorJM(
                         val atendidasHoy = resumen?.atendidasHoy ?: 0
                         vista.mostrarResumen(
                             modelo.formatearContador(citasHoy),
-                            modelo.formatearContador(atencionesHoy = atendidasHoy)
+                            atenciones = modelo.formatearContador(cantidad = atendidasHoy)
                         )
 
                         val espera = contenido.consultasEnEspera

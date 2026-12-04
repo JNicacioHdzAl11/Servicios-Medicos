@@ -543,7 +543,7 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <!-- Botón azul "Ver expediente" con flecha y estilo de la imagen 1 -->
+                    <!-- Botón azul "Ver expediente" -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAbrirExpedienteAlumno"
                         android:layout_width="0dp"
@@ -559,10 +559,6 @@
                         android:textSize="15sp"
                         android:textStyle="bold"
                         app:cornerRadius="12dp"
-                        app:icon="@drawable/ic_flecha_izquierda"
-                        app:iconGravity="textStart"
-                        app:iconPadding="8dp"
-                        app:iconTint="@color/color_fondo"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/clSignosVitales" />
