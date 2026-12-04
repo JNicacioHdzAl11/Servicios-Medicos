@@ -1,7 +1,6 @@
 package com.example.servicios_medicos.presentador
 
 import com.example.servicios_medicos.modelo.clsExpedienteMedicoAlumModeloJM
-import com.example.servicios_medicos.vista.expedienteAlumnoJ
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
