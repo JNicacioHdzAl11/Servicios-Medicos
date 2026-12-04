@@ -5,36 +5,33 @@ import com.example.servicios_medicos.vista.HistorialConsultaJN
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-class clsHistorialConsultaPresentadorJN(
-    private val vista: HistorialConsultaJN
-) {
+class clsHistorialConsultaPresentadorJN(private val vista: HistorialConsultaJN) {
+
     private val modelo = clsHistorialConsultaModeloJN()
 
     fun cargarHistorialConsultas(token: String) {
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.Main).launch {
             try {
-                val response = modelo.obtenerHistorialConsultas(token)
+                val resp = modelo.obtenerHistorialConsultas(token)
+                val body = resp.body()
 
-                withContext(Dispatchers.Main) {
-                    if (response.isSuccessful && response.body() != null) {
-                        val respuesta = response.body()!!
-                        if (respuesta.status) {
-                            vista.mostrarHistorial(respuesta.data)
+                if (resp.isSuccessful && body != null && body.status) {
+                    vista.mostrarHistorial(body.data)
+                } else {
+                    var msg = "Error al cargar el historial (${resp.code()})"
+                    if (body != null) {
+                        val mensajeServidor = body.message
+                        if (mensajeServidor != null && mensajeServidor.isNotEmpty()) {
+                            msg = mensajeServidor
                         } else {
-                            vista.mostrarMensaje(
-                                respuesta.message.ifBlank { "No se pudo obtener el historial" }
-                            )
+                            msg = "No se pudo obtener el historial"
                         }
-                    } else {
-                        vista.mostrarMensaje("Error al cargar el historial (${response.code()})")
                     }
+                    vista.mostrarMensaje(msg)
                 }
             } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    vista.mostrarMensaje("Error de conexión: ${e.localizedMessage}")
-                }
+                vista.mostrarMensaje("Error al cargar historial: " + e.localizedMessage)
             }
         }
     }

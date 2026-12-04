@@ -18,6 +18,8 @@ import com.google.android.material.button.MaterialButton
 
 class perfilAlumnoN : Fragment() {
 
+    private lateinit var presenter: clsPerfilPresentadorJM
+
     private lateinit var btnRegresar: ImageButton
     private lateinit var btnAjustes: ImageButton
     private lateinit var txtNombreAlumno: TextView
@@ -33,8 +35,6 @@ class perfilAlumnoN : Fragment() {
     private lateinit var txtCorreo: TextView
     private lateinit var txtContactoNombre: TextView
     private lateinit var txtContactoTelefono: TextView
-
-    private lateinit var presentador: clsPerfilPresentadorJM
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -63,68 +63,30 @@ class perfilAlumnoN : Fragment() {
         txtContactoNombre = view.findViewById(R.id.txtContactoNombre)
         txtContactoTelefono = view.findViewById(R.id.txtContactoTelefono)
 
-        presentador = clsPerfilPresentadorJM(this)
+        presenter = clsPerfilPresentadorJM(this)
 
         configurarListeners()
         configurarBotonAtras()
-
-        val token = requireActivity().intent.getStringExtra("token") ?: ""
-        val matriculaLogin = requireActivity().intent.getStringExtra("identificador") ?: ""
-
-        if (matriculaLogin.isNotEmpty()) {
-            txtMatricula.text = "Matrícula $matriculaLogin"
-        }
-        txtTipoCuenta.text = "Alumno · Cuenta institucional"
-
-        if (token.isNotEmpty()) {
-            presentador.cargarPerfil(token)
-        } else {
-            mostrarError("No se recibió token de sesión")
-        }
+        cargarDatosIniciales()
     }
 
     private fun configurarListeners() {
-        btnRegresar.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                if (parentFragmentManager.backStackEntryCount > 0) {
-                    parentFragmentManager.popBackStack()
-                } else {
-                    val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
-                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
-                }
+        btnRegresar.setOnClickListener {
+            if (parentFragmentManager.backStackEntryCount > 0) {
+                parentFragmentManager.popBackStack()
+            } else {
+                val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
+                bnvNavegacion?.selectedItemId = R.id.nav_inicio
             }
-        })
+        }
 
-        btnAjustes.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val destino = Intent(requireContext(), ConfiguracionActivityC::class.java)
-                destino.putExtra("token", requireActivity().intent.getStringExtra("token"))
-                destino.putExtra("correo", requireActivity().intent.getStringExtra("correo"))
-                startActivity(destino)
-            }
-        })
+        btnAjustes.setOnClickListener {
+            abrirConfiguracion()
+        }
 
-        btnEditarDatos.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val telLimpio = txtTelefono.text.toString().replace("No registrado", "").trim()
-
-                val bundle = Bundle()
-                bundle.putString("nombre_actual", txtNombreAlumno.text.toString())
-                bundle.putString("matricula_actual", txtMatricula.text.toString())
-                bundle.putString("edad_actual", txtEdad.text.toString())
-                bundle.putString("correo_actual", txtCorreo.text.toString())
-                bundle.putString("telefono_actual", telLimpio)
-
-                val fragmentoEditar = EditarPerfilAlumnoN()
-                fragmentoEditar.arguments = bundle
-
-                val contenedorId = (view?.parent as? ViewGroup)?.id ?: return
-                parentFragmentManager.beginTransaction()
-                    .replace(contenedorId, fragmentoEditar)
-                    .addToBackStack(null)
-                    .commit()
-            }
-        })
+        btnEditarDatos.setOnClickListener {
+            abrirEditarPerfil()
+        }
     }
 
     private fun configurarBotonAtras() {
@@ -137,6 +99,22 @@ class perfilAlumnoN : Fragment() {
                 }
             }
         )
+    }
+
+    private fun cargarDatosIniciales() {
+        val token = requireActivity().intent.getStringExtra("token") ?: ""
+        val matriculaLogin = requireActivity().intent.getStringExtra("identificador") ?: ""
+
+        if (matriculaLogin.isNotEmpty()) {
+            txtMatricula.text = "Matrícula $matriculaLogin"
+        }
+        txtTipoCuenta.text = "Alumno · Cuenta institucional"
+
+        if (token.isNotEmpty()) {
+            presenter.cargarPerfil(token)
+        } else {
+            mostrarError("No se recibió token de sesión")
+        }
     }
 
     fun mostrarCargando(cargando: Boolean) {
@@ -181,6 +159,33 @@ class perfilAlumnoN : Fragment() {
         }
     }
 
+    fun abrirConfiguracion() {
+        val destino = Intent(requireContext(), ConfiguracionActivityC::class.java)
+        destino.putExtra("token", requireActivity().intent.getStringExtra("token"))
+        destino.putExtra("correo", requireActivity().intent.getStringExtra("correo"))
+        startActivity(destino)
+    }
+
+    fun abrirEditarPerfil() {
+        val telLimpio = txtTelefono.text.toString().replace("No registrado", "").trim()
+
+        val bundle = Bundle()
+        bundle.putString("nombre_actual", txtNombreAlumno.text.toString())
+        bundle.putString("matricula_actual", txtMatricula.text.toString())
+        bundle.putString("edad_actual", txtEdad.text.toString())
+        bundle.putString("correo_actual", txtCorreo.text.toString())
+        bundle.putString("telefono_actual", telLimpio)
+
+        val fragmentoEditar = EditarPerfilAlumnoN()
+        fragmentoEditar.arguments = bundle
+
+        val contenedorId = (view?.parent as? ViewGroup)?.id ?: return
+        parentFragmentManager.beginTransaction()
+            .replace(contenedorId, fragmentoEditar)
+            .addToBackStack(null)
+            .commit()
+    }
+
     fun mostrarError(mensaje: String) {
         Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
     }
@@ -189,7 +194,7 @@ class perfilAlumnoN : Fragment() {
         super.onResume()
         val token = requireActivity().intent.getStringExtra("token") ?: ""
         if (token.isNotEmpty()) {
-            presentador.cargarPerfil(token)
+            presenter.cargarPerfil(token)
         }
     }
 }

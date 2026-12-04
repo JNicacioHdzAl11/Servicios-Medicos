@@ -8,12 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.servicios_medicos.R
 
 class clsRequisitosAdaptadorJN(
-    private var listaRequisitos: List<String> = emptyList()
+    private var listaRequisitos: List<String>
 ) : RecyclerView.Adapter<clsRequisitosAdaptadorJN.RequisitoViewHolder>() {
 
-    fun actualizarLista(nuevaLista: List<String>) {
-        this.listaRequisitos = nuevaLista
-        notifyDataSetChanged()
+    class RequisitoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val txtRequisito: TextView = itemView.findViewById(R.id.txtRequisito)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RequisitoViewHolder {
@@ -23,16 +22,16 @@ class clsRequisitosAdaptadorJN(
     }
 
     override fun onBindViewHolder(holder: RequisitoViewHolder, position: Int) {
-        holder.bind(listaRequisitos[position])
+        val requisito = listaRequisitos[position]
+        holder.txtRequisito.text = requisito
     }
 
-    override fun getItemCount(): Int = listaRequisitos.size
+    override fun getItemCount(): Int {
+        return listaRequisitos.size
+    }
 
-    inner class RequisitoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val txtRequisito: TextView = itemView.findViewById(R.id.txtRequisito)
-
-        fun bind(texto: String) {
-            txtRequisito.text = texto
-        }
+    fun actualizarLista(nuevaLista: List<String>) {
+        listaRequisitos = nuevaLista
+        notifyDataSetChanged()
     }
 }

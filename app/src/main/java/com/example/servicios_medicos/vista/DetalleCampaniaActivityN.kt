@@ -1,8 +1,7 @@
 package com.example.servicios_medicos.vista
 
-import android.content.Intent
-import android.os.Bundle
 import android.graphics.drawable.Drawable
+import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -15,20 +14,22 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.servicios_medicos.R
-import com.example.servicios_medicos.adaptador.clsRequisitosAdaptadorJN
-import com.example.servicios_medicos.Data.dataDetalleCampaniaJN
-import com.example.servicios_medicos.presentador.clsDetalleCampaniaPresentadorN
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.target.Target
+import com.example.servicios_medicos.Data.dataDetalleCampaniaJN
+import com.example.servicios_medicos.R
+import com.example.servicios_medicos.adaptador.clsRequisitosAdaptadorJN
+import com.example.servicios_medicos.presentador.clsDetalleCampaniaPresentadorN
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 
 class DetalleCampaniaActivityN : AppCompatActivity() {
+
+    private lateinit var presenter: clsDetalleCampaniaPresentadorN
 
     private lateinit var btnRegresar: ImageButton
 
@@ -48,10 +49,6 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
     private lateinit var rvRequisitos: RecyclerView
     private lateinit var adapterRequisitos: clsRequisitosAdaptadorJN
 
-    private lateinit var txtAntesAcudir: TextView
-    private lateinit var txtDespuesAplicacion: TextView
-
-    private lateinit var presentador: clsDetalleCampaniaPresentadorN
     private var campaniaActual: dataDetalleCampaniaJN? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +64,7 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             }
         })
 
+        // 1. Enlazar componentes XML
         btnRegresar = findViewById(R.id.btnRegresar)
 
         cardImagenCampania = findViewById(R.id.cardImagenCampania)
@@ -87,39 +85,29 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
         adapterRequisitos = clsRequisitosAdaptadorJN(emptyList())
         rvRequisitos.adapter = adapterRequisitos
 
-        txtAntesAcudir = findViewById(R.id.txtAntesAcudir)
-        txtDespuesAplicacion = findViewById(R.id.txtDespuesAplicacion)
-
-
-
-        presentador = clsDetalleCampaniaPresentadorN(this)
-        configurarListeners()
-
-        val token = intent.getStringExtra("token") ?: ""
+        // 2. Obtener datos enviados al Activity
+        val tokenExtra = intent.getStringExtra("token")
+        var token = ""
+        if (tokenExtra != null) {
+            token = tokenExtra
+        }
         val idCampania = intent.getIntExtra("id_campania", 0)
 
+        // 3. Inicializar presentador, listeners y cargar detalle
+        presenter = clsDetalleCampaniaPresentadorN(this)
+        configurarListeners()
+
         if (token.isNotEmpty() && idCampania > 0) {
-            presentador.cargarDetalleCampania(token, idCampania)
+            presenter.cargarDetalleCampania(token, idCampania)
         } else {
             mostrarError("No se recibieron los datos de la campaña")
         }
     }
 
-
-
     private fun configurarListeners() {
-        btnRegresar.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                finish()
-            }
-        })
-
-
-
-
-
-
-
+        btnRegresar.setOnClickListener {
+            finish()
+        }
     }
 
     fun mostrarCargando(cargando: Boolean) {
@@ -128,16 +116,25 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
     fun mostrarDetalleCampania(detalle: dataDetalleCampaniaJN) {
         campaniaActual = detalle
 
-        val anio = if (detalle.fechaInicio.length >= 4) detalle.fechaInicio.substring(0, 4) else "2026"
-        val categoriaTexto = if (!detalle.categoria.isNullOrBlank()) detalle.categoria else "Salud preventiva"
+        var anio = "2026"
+        if (detalle.fechaInicio.length >= 4) {
+            anio = detalle.fechaInicio.substring(0, 4)
+        }
+
+        var categoriaTexto = "Salud preventiva"
+        val categoriaActual = detalle.categoria
+        if (categoriaActual != null && categoriaActual.isNotBlank()) {
+            categoriaTexto = categoriaActual
+        }
         txtCategoria.text = "$categoriaTexto · $anio"
 
         txtNombreCampania.text = detalle.titulo
 
         cargarImagenCampania(detalle.imagenUrl)
 
-        if (!detalle.lema.isNullOrBlank()) {
-            txtLema.text = detalle.lema
+        val lemaActual = detalle.lema
+        if (lemaActual != null && lemaActual.isNotBlank()) {
+            txtLema.text = lemaActual
             txtLema.visibility = View.VISIBLE
         } else {
             txtLema.visibility = View.GONE
@@ -153,24 +150,10 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
         val listaReq = parsearRequisitos(detalle.requisitos)
         adapterRequisitos.actualizarLista(listaReq)
-
-        txtAntesAcudir.text = if (!detalle.recomendacionAntes.isNullOrBlank()) {
-            detalle.recomendacionAntes
-        } else {
-            "Sin recomendaciones previas registradas."
-        }
-
-        txtDespuesAplicacion.text = if (!detalle.recomendacionDespues.isNullOrBlank()) {
-            detalle.recomendacionDespues
-        } else {
-            "Sigue las indicaciones del personal médico."
-        }
-
-
     }
 
     private fun cargarImagenCampania(url: String?) {
-        if (url.isNullOrBlank()) {
+        if (url == null || url.isBlank()) {
             Glide.with(this).clear(imgCampania)
             cardImagenCampania.visibility = View.GONE
             return
@@ -224,7 +207,7 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
     }
 
     private fun parsearRequisitos(requisitosRaw: String?): List<String> {
-        if (requisitosRaw.isNullOrBlank()) {
+        if (requisitosRaw == null || requisitosRaw.isBlank()) {
             return listOf("No se especificaron requisitos adicionales.")
         }
         val resultado = ArrayList<String>()
@@ -249,7 +232,14 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             val pFin = fin.split("-")
             val diaIni = pIni[2].toInt()
             val diaFin = pFin[2].toInt()
-            val mes = meses[pFin[1]] ?: pFin[1]
+
+            val claveMes = pFin[1]
+            var mes = claveMes
+            val mesEncontrado = meses[claveMes]
+            if (mesEncontrado != null) {
+                mes = mesEncontrado
+            }
+
             val anio = pFin[0]
             if (diaIni == diaFin) {
                 "$diaIni de $mes de $anio."

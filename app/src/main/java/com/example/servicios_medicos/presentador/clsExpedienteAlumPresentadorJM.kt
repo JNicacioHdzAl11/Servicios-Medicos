@@ -16,12 +16,17 @@ class clsExpedienteAlumPresentadorJM(private val vista: expedienteAlumnoJ) {
             try {
                 val respExp = modelo.obtenerExpediente(token)
                 val bodyExp = respExp.body()
-                val contenedor = bodyExp?.data
 
-                if (respExp.isSuccessful && bodyExp != null && bodyExp.status && contenedor?.expediente != null) {
-                    vista.mostrarDatosExpediente(contenedor.expediente, contenedor.ultimaSolicitud)
+                var contenedor = bodyExp?.data
+                var expedienteActual = contenedor?.expediente
+
+                if (respExp.isSuccessful && bodyExp != null && bodyExp.status && expedienteActual != null) {
+                    vista.mostrarDatosExpediente(expedienteActual, contenedor?.ultimaSolicitud)
                 } else {
-                    val msg = bodyExp?.message ?: "No se pudo cargar el expediente (${respExp.code()})"
+                    var msg = "No se pudo cargar el expediente (${respExp.code()})"
+                    if (bodyExp != null && bodyExp.message.isNotEmpty()) {
+                        msg = bodyExp.message
+                    }
                     vista.mostrarError(msg)
                 }
 
@@ -29,11 +34,14 @@ class clsExpedienteAlumPresentadorJM(private val vista: expedienteAlumnoJ) {
                 val bodyHist = respHist.body()
                 if (respHist.isSuccessful && bodyHist != null && bodyHist.status) {
                     val lista = bodyHist.data
-                    val recientes = if (lista.size > 2) lista.subList(0, 2) else lista
+                    var recientes = lista
+                    if (lista.size > 2) {
+                        recientes = lista.subList(0, 2)
+                    }
                     vista.mostrarConsultasRecientes(recientes)
                 }
             } catch (e: Exception) {
-                vista.mostrarError("Error de conexión: " + e.localizedMessage)
+                vista.mostrarError("Error al cargar expediente: " + e.localizedMessage)
             } finally {
                 vista.mostrarCargando(false)
             }

@@ -27,21 +27,46 @@ class clsEditarPerfilPresentadorN(private val vista: EditarPerfilAlumnoN) {
                 val respuesta = modelo.actualizarTelefono(token, telefonoLimpio)
                 val cuerpo = respuesta.body()
 
-                if (respuesta.isSuccessful && cuerpo?.estado == true) {
-                    vista.mostrarGuardadoExitoso(cuerpo.mensaje)
+                var estadoOk = false
+                if (cuerpo != null && cuerpo.estado) {
+                    estadoOk = true
+                }
+
+                if (respuesta.isSuccessful && cuerpo != null && estadoOk) {
+                    var msgExito = "Teléfono actualizado correctamente"
+                    val mensajeCuerpo = cuerpo.mensaje
+                    if (mensajeCuerpo != null && mensajeCuerpo.isNotEmpty()) {
+                        msgExito = mensajeCuerpo
+                    }
+                    vista.mostrarGuardadoExitoso(msgExito)
                 } else {
-                    var mensaje = cuerpo?.mensaje ?: "No se pudo actualizar el teléfono"
-                    val errorRaw = respuesta.errorBody()?.string()
-                    if (!errorRaw.isNullOrBlank()) {
-                        try {
-                            mensaje = JSONObject(errorRaw).optString("message", mensaje)
-                        } catch (_: Exception) {
+                    var mensaje = "No se pudo actualizar el teléfono"
+                    if (cuerpo != null) {
+                        val mensajeCuerpo = cuerpo.mensaje
+                        if (mensajeCuerpo != null && mensajeCuerpo.isNotEmpty()) {
+                            mensaje = mensajeCuerpo
                         }
                     }
+
+                    val errorBody = respuesta.errorBody()
+                    if (errorBody != null) {
+                        val errorRaw = errorBody.string()
+                        if (errorRaw.isNotEmpty()) {
+                            try {
+                                val jsonError = JSONObject(errorRaw)
+                                val msgJson = jsonError.optString("message", "")
+                                if (msgJson.isNotEmpty()) {
+                                    mensaje = msgJson
+                                }
+                            } catch (e: Exception) {
+                            }
+                        }
+                    }
+
                     vista.mostrarError(mensaje)
                 }
             } catch (e: Exception) {
-                vista.mostrarError("Error de conexión con el servidor")
+                vista.mostrarError("Error al guardar teléfono: " + e.localizedMessage)
             } finally {
                 vista.mostrarCargando(false)
             }

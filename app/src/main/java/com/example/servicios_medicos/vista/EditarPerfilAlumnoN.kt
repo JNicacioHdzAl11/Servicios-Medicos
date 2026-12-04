@@ -16,6 +16,8 @@ import com.google.android.material.textfield.TextInputLayout
 
 class EditarPerfilAlumnoN : Fragment() {
 
+    private lateinit var presenter: clsEditarPerfilPresentadorN
+
     private lateinit var btnRegresar: ImageButton
     private lateinit var txtNombreAlumno: TextView
     private lateinit var txtMatricula: TextView
@@ -26,8 +28,6 @@ class EditarPerfilAlumnoN : Fragment() {
     private lateinit var etTelefono: TextInputEditText
     private lateinit var btnGuardarCambios: MaterialButton
     private lateinit var btnCancelar: MaterialButton
-
-    private lateinit var presentador: clsEditarPerfilPresentadorN
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -40,6 +40,14 @@ class EditarPerfilAlumnoN : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        enlazarVistas(view)
+
+        presenter = clsEditarPerfilPresentadorN(this)
+        cargarDatosArgumentos()
+        configurarListeners()
+    }
+
+    private fun enlazarVistas(view: View) {
         btnRegresar = view.findViewById(R.id.btnRegresar)
         txtNombreAlumno = view.findViewById(R.id.txtNombreAlumno)
         txtMatricula = view.findViewById(R.id.txtMatricula)
@@ -50,39 +58,85 @@ class EditarPerfilAlumnoN : Fragment() {
         etTelefono = view.findViewById(R.id.etTelefono)
         btnGuardarCambios = view.findViewById(R.id.btnGuardarCambios)
         btnCancelar = view.findViewById(R.id.btnCancelar)
+    }
 
-        presentador = clsEditarPerfilPresentadorN(this)
+    private fun cargarDatosArgumentos() {
+        val args = arguments
 
-        // Llenar la tarjeta superior de solo lectura y precargar el teléfono actual
-        txtNombreAlumno.text = arguments?.getString("nombre_actual") ?: ""
-        txtMatricula.text = arguments?.getString("matricula_actual") ?: ""
+        var nombre = ""
+        var matricula = ""
+        var edad = "-"
+        var correo = ""
+        var telefono = ""
+
+        if (args != null) {
+            val nombreArg = args.getString("nombre_actual")
+            if (nombreArg != null) {
+                nombre = nombreArg
+            }
+
+            val matriculaArg = args.getString("matricula_actual")
+            if (matriculaArg != null) {
+                matricula = matriculaArg
+            }
+
+            val edadArg = args.getString("edad_actual")
+            if (edadArg != null && edadArg.isNotEmpty()) {
+                edad = edadArg
+            }
+
+            val correoArg = args.getString("correo_actual")
+            if (correoArg != null) {
+                correo = correoArg
+            }
+
+            val telefonoArg = args.getString("telefono_actual")
+            if (telefonoArg != null) {
+                telefono = telefonoArg
+            }
+        }
+
+        txtNombreAlumno.text = nombre
+        txtMatricula.text = matricula
         txtTipoCuenta.text = "Alumno · Cuenta institucional"
-        txtEdad.text = arguments?.getString("edad_actual") ?: "-"
-        txtCorreo.text = arguments?.getString("correo_actual") ?: ""
-        etTelefono.setText(arguments?.getString("telefono_actual") ?: "")
+        txtEdad.text = edad
+        txtCorreo.text = correo
+        etTelefono.setText(telefono)
+    }
 
-        btnRegresar.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                parentFragmentManager.popBackStack()
-            }
-        })
+    private fun configurarListeners() {
+        btnRegresar.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
 
-        btnCancelar.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                parentFragmentManager.popBackStack()
-            }
-        })
+        btnCancelar.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
 
-        btnGuardarCambios.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val token = requireActivity().intent.getStringExtra("token") ?: ""
-                if (token.isEmpty()) {
-                    mostrarError("Sesión no válida")
-                    return
-                }
-                presentador.guardarTelefono(token, etTelefono.text.toString())
-            }
-        })
+        btnGuardarCambios.setOnClickListener {
+            guardarTelefonoActual()
+        }
+    }
+
+    private fun guardarTelefonoActual() {
+        val tokenExtra = requireActivity().intent.getStringExtra("token")
+        var token = ""
+        if (tokenExtra != null) {
+            token = tokenExtra
+        }
+
+        if (token.isEmpty()) {
+            mostrarError("Sesión no válida")
+            return
+        }
+
+        var telefonoIngresado = ""
+        val textoEdit = etTelefono.text
+        if (textoEdit != null) {
+            telefonoIngresado = textoEdit.toString()
+        }
+
+        presenter.guardarTelefono(token, telefonoIngresado)
     }
 
     fun mostrarErrorTelefono(mensaje: String) {

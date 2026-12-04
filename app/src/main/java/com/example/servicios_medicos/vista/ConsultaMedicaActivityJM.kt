@@ -6,8 +6,8 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.servicios_medicos.R
-import com.example.servicios_medicos.presentador.clsConsultaMedicaPresentadorJM
+/*import com.example.servicios_medicos.R
+import com.example.servicios_medicos.presentador.clsConsultaMedicaPresentadorJM*/
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textfield.TextInputEditText
@@ -34,9 +34,9 @@ class ConsultaMedicaActivityJM : AppCompatActivity() {
 
     private lateinit var btnGuardarGenerarReceta: MaterialButton
     private lateinit var txtNotaConsulta: TextView
-    private lateinit var presentador: clsConsultaMedicaPresentadorJM
+    //private lateinit var presentador: clsConsultaMedicaPresentadorJM
 
-    override fun onCreate(savedInstanceState: Bundle?) { // conecta los elementos de la pantalla y arranca la consulta medica
+    /*override fun onCreate(savedInstanceState: Bundle?) { // conecta los elementos de la pantalla y arranca la consulta medica
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_consulta_medica_jm)
 
@@ -70,9 +70,9 @@ class ConsultaMedicaActivityJM : AppCompatActivity() {
             intent.getIntExtra("id_consulta", 0),
             intent.getStringExtra("matricula")
         )
-    }
+    }*/
 
-    private fun configurarListeners() { // define que hace cada boton en la pantalla de consulta
+    /*private fun configurarListeners() { // define que hace cada boton en la pantalla de consulta
         btnRegresar.setOnClickListener {
             finish()
         }
@@ -85,12 +85,12 @@ class ConsultaMedicaActivityJM : AppCompatActivity() {
                 diagnostico = edtDiagnosticoMedico.text.toString()
             )
         }
-    }
+    }*/
 
-    override fun onResume() { // carga los datos cada vez que se muestra la pantalla
+    /*override fun onResume() { // carga los datos cada vez que se muestra la pantalla
         super.onResume()
         presentador.cargarDetalleConsulta()
-    }
+    }*/
 
     fun mostrarResumenAlumno(nombre: String, detalle: String, alergia: String) { // muestra los datos generales y alergia del alumno
         if (nombre.isNotEmpty()) {

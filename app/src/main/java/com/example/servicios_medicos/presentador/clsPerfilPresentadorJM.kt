@@ -6,7 +6,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class clsPerfilPresentadorJM(private val vista: perfilAlumnoN) {
+class clsPerfilPresentadorJM(val vista: perfilAlumnoN) {
     private val modelo = clsPerfilModeloJM()
 
     fun cargarPerfil(token: String) {
@@ -23,7 +23,7 @@ class clsPerfilPresentadorJM(private val vista: perfilAlumnoN) {
                     vista.mostrarError(msg)
                 }
             } catch (e: Exception) {
-                vista.mostrarError("Error de conexión: " + e.localizedMessage)
+                vista.mostrarError("Error al cargar el perfil: " + e.localizedMessage)
             } finally {
                 vista.mostrarCargando(false)
             }

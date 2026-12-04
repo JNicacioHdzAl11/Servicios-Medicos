@@ -1,5 +1,6 @@
 package com.example.servicios_medicos.presentador
 
+import com.example.servicios_medicos.Data.dataDetalleDiagnosticoJN
 import com.example.servicios_medicos.modelo.clsDetalleDiagnosticoModeloJN
 import com.example.servicios_medicos.vista.DetalleDiagnosticoJN
 import kotlinx.coroutines.CoroutineScope
@@ -15,16 +16,26 @@ class clsDetalleDiagnosticoPresentadorJN(private val vista: DetalleDiagnosticoJN
             try {
                 val resp = modelo.obtenerDetalleDiagnostico(token, idConsulta)
                 val body = resp.body()
-                val detalle = body?.data
+
+                var detalle: dataDetalleDiagnosticoJN? = null
+                if (body != null) {
+                    detalle = body.data
+                }
 
                 if (resp.isSuccessful && body != null && body.status && detalle != null) {
                     vista.mostrarDetalleDiagnostico(detalle)
                 } else {
-                    val msg = body?.message ?: "No se pudo cargar el diagnóstico (${resp.code()})"
+                    var msg = "No se pudo cargar el diagnóstico (${resp.code()})"
+                    if (body != null) {
+                        val mensajeServidor = body.message
+                        if (mensajeServidor != null && mensajeServidor.isNotEmpty()) {
+                            msg = mensajeServidor
+                        }
+                    }
                     vista.mostrarError(msg)
                 }
             } catch (e: Exception) {
-                vista.mostrarError("Error de conexión: ${e.localizedMessage}")
+                vista.mostrarError("Error al cargar detalle: " + e.localizedMessage)
             }
         }
     }

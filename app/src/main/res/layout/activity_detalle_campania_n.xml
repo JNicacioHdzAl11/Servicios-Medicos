@@ -384,75 +384,15 @@
                 tools:itemCount="3"
                 tools:listitem="@layout/item_requisito" />
 
-            <TextView
-                android:id="@+id/txtRecomendacionesTitulo"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:lineSpacingExtra="2sp"
-                android:text="@string/detalle_campania_recomendaciones"
-                android:textColor="@color/color_texto_principal"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rvRequisitos" />
 
-            <TextView
-                android:id="@+id/txtAntesAcudirTitulo"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:lineSpacingExtra="2sp"
-                android:text="@string/detalle_campania_antes"
-                android:textColor="@color/color_texto_principal"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtRecomendacionesTitulo" />
 
-            <TextView
-                android:id="@+id/txtAntesAcudir"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="2sp"
-                android:text=""
-                android:textColor="@color/color_texto_principal"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtAntesAcudirTitulo"
-                tools:text="Hidrátate, desayuna e informa al personal médico si tienes alergias." />
 
-            <TextView
-                android:id="@+id/txtDespuesAplicacionTitulo"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:lineSpacingExtra="2sp"
-                android:text="@string/detalle_campania_despues"
-                android:textColor="@color/color_texto_principal"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtAntesAcudir" />
 
-            <TextView
-                android:id="@+id/txtDespuesAplicacion"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="2sp"
-                android:text=""
-                android:textColor="@color/color_texto_principal"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDespuesAplicacionTitulo"
-                tools:text="Permanece en observación el tiempo indicado y sigue las recomendaciones del personal." />
+
+
+
+
+
 
 
 

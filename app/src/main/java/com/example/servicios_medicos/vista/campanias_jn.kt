@@ -12,16 +12,17 @@ import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.servicios_medicos.Data.dataCampaniaJN
 import com.example.servicios_medicos.R
 import com.example.servicios_medicos.adaptador.clsCampaniaAdaptadorJN
-import com.example.servicios_medicos.Data.dataCampaniaJN
 import com.example.servicios_medicos.presentador.clsCampaniasPresentadorN
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.bottomnavigation.BottomNavigationView
-
 
 class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener {
+
+    private lateinit var presenter: clsCampaniasPresentadorN
 
     private lateinit var btnRegresar: ImageButton
 
@@ -34,9 +35,7 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
     private lateinit var btnVerInformacionDestacada: MaterialButton
 
     private lateinit var rvCampanias: RecyclerView
-    private lateinit var adapter: clsCampaniaAdaptadorJN
-
-    private lateinit var presentador: clsCampaniasPresentadorN
+    private lateinit var adapterCampanias: clsCampaniaAdaptadorJN
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -61,24 +60,14 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
 
         rvCampanias = view.findViewById(R.id.rvCampanias)
         rvCampanias.layoutManager = LinearLayoutManager(requireContext())
+        adapterCampanias = clsCampaniaAdaptadorJN(emptyList(), this)
+        rvCampanias.adapter = adapterCampanias
 
-        adapter = clsCampaniaAdaptadorJN(emptyList(), this)
-        rvCampanias.adapter = adapter
-
-        presentador = clsCampaniasPresentadorN(this)
+        presenter = clsCampaniasPresentadorN(this)
 
         configurarListeners()
         configurarBotonAtras()
-
-
-
-        val token = requireActivity().intent.getStringExtra("token") ?: ""
-
-        if (token.isNotEmpty()) {
-            presentador.cargarCampanias(token)
-        } else {
-            mostrarError("No se recibió token de sesión")
-        }
+        cargarDatosIniciales()
     }
 
     private fun configurarListeners() {
@@ -86,21 +75,49 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
             val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
             bnvNavegacion.selectedItemId = R.id.nav_inicio
         }
+
+        btnVerInformacionDestacada.setOnClickListener {
+            val tagCampania = btnVerInformacionDestacada.tag
+            if (tagCampania is dataCampaniaJN) {
+                seleccionarCampania(tagCampania)
+            }
+        }
     }
+
     private fun configurarBotonAtras() {
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
                     val bnvNavegacion = requireActivity().findViewById<BottomNavigationView>(R.id.bnvNavegacion)
-                    bnvNavegacion?.selectedItemId = R.id.nav_inicio
+                    if (bnvNavegacion != null) {
+                        bnvNavegacion.selectedItemId = R.id.nav_inicio
+                    }
                 }
             }
         )
     }
 
+    private fun cargarDatosIniciales() {
+        val tokenExtra = requireActivity().intent.getStringExtra("token")
+        var token = ""
+        if (tokenExtra != null) {
+            token = tokenExtra
+        }
+
+        if (token.isNotEmpty()) {
+            presenter.cargarCampanias(token)
+        } else {
+            mostrarError("No se recibió token de sesión")
+        }
+    }
+
     override fun onVerInformacionClick(campania: dataCampaniaJN) {
-        abrirDetalleCampania(campania)
+        seleccionarCampania(campania)
+    }
+
+    fun seleccionarCampania(campania: dataCampaniaJN) {
+        abrirDetalleCampania(campania.idCampania)
     }
 
     fun mostrarCargando(cargando: Boolean) {
@@ -115,24 +132,25 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
             txtDescripcionCampaniaDestacada.text = destacada.descripcion
             txtFechaCampaniaDestacada.text = formatearFechaLarga(destacada.fechaInicio, destacada.fechaFin)
             txtLugarCampaniaDestacada.text = "${destacada.horario} · ${destacada.lugar}"
-
-            btnVerInformacionDestacada.setOnClickListener(object : View.OnClickListener {
-                override fun onClick(v: View?) {
-                    abrirDetalleCampania(destacada)
-                }
-            })
+            btnVerInformacionDestacada.tag = destacada
         } else {
             cardVacunacion.visibility = View.GONE
+            btnVerInformacionDestacada.tag = null
         }
 
-        adapter.actualizarLista(listaCampanias)
+        adapterCampanias.actualizarLista(listaCampanias)
     }
 
-    private fun abrirDetalleCampania(campania: dataCampaniaJN) {
-        val token = requireActivity().intent.getStringExtra("token") ?: ""
+    fun abrirDetalleCampania(idCampania: Int) {
+        val tokenExtra = requireActivity().intent.getStringExtra("token")
+        var token = ""
+        if (tokenExtra != null) {
+            token = tokenExtra
+        }
+
         val intent = Intent(requireContext(), DetalleCampaniaActivityN::class.java)
         intent.putExtra("token", token)
-        intent.putExtra("id_campania", campania.idCampania)
+        intent.putExtra("id_campania", idCampania)
         startActivity(intent)
     }
 
@@ -147,9 +165,20 @@ class campanias_jn : Fragment(), clsCampaniaAdaptadorJN.OnCampaniaClickListener 
             val pFin = fin.split("-")
             val diaIni = pIni[2].toInt()
             val diaFin = pFin[2].toInt()
-            val mes = meses[pFin[1]] ?: pFin[1]
+
+            val mesClave = pFin[1]
+            var mes = mesClave
+            val mesEncontrado = meses[mesClave]
+            if (mesEncontrado != null) {
+                mes = mesEncontrado
+            }
+
             val anio = pFin[0]
-            if (diaIni == diaFin) "$diaIni de $mes de $anio" else "$diaIni–$diaFin de $mes de $anio"
+            if (diaIni == diaFin) {
+                "$diaIni de $mes de $anio"
+            } else {
+                "$diaIni–$diaFin de $mes de $anio"
+            }
         } catch (e: Exception) {
             inicio
         }

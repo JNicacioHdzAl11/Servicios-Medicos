@@ -7,7 +7,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class clsCampaniasPresentadorN(private val vista: campanias_jn) {
+class clsCampaniasPresentadorN(val vista: campanias_jn) {
     private val modelo = clsCampaniasModeloN()
 
     fun cargarCampanias(token: String) {
@@ -16,7 +16,11 @@ class clsCampaniasPresentadorN(private val vista: campanias_jn) {
             try {
                 val respuesta = modelo.obtenerCampanias(token)
                 val resultado = respuesta.body()
-                val listaCompleta = resultado?.data
+
+                var listaCompleta: List<dataCampaniaJN>? = null
+                if (resultado != null) {
+                    listaCompleta = resultado.data
+                }
 
                 if (respuesta.isSuccessful && resultado != null && resultado.status && listaCompleta != null) {
                     val listaOrdenada = listaCompleta.sortedWith(
@@ -24,20 +28,26 @@ class clsCampaniasPresentadorN(private val vista: campanias_jn) {
                             .thenByDescending { it.idCampania }
                     )
 
-                    val destacada: dataCampaniaJN? = if (listaOrdenada.isNotEmpty()) listaOrdenada[0] else null
-                    val secundarias: List<dataCampaniaJN> = if (listaOrdenada.size > 1) {
-                        listaOrdenada.subList(1, listaOrdenada.size)
-                    } else {
-                        emptyList()
+                    var destacada: dataCampaniaJN? = null
+                    if (listaOrdenada.isNotEmpty()) {
+                        destacada = listaOrdenada[0]
+                    }
+
+                    var secundarias: List<dataCampaniaJN> = emptyList()
+                    if (listaOrdenada.size > 1) {
+                        secundarias = listaOrdenada.subList(1, listaOrdenada.size)
                     }
 
                     vista.mostrarCampanias(destacada, secundarias)
                 } else {
-                    val msg = resultado?.message ?: "No se pudieron cargar las campañas (${respuesta.code()})"
+                    var msg = "No se pudieron cargar las campañas (${respuesta.code()})"
+                    if (resultado != null && resultado.message.isNotEmpty()) {
+                        msg = resultado.message
+                    }
                     vista.mostrarError(msg)
                 }
             } catch (e: Exception) {
-                vista.mostrarError("Error de conexión: " + e.localizedMessage)
+                vista.mostrarError("Error al cargar campañas: " + e.localizedMessage)
             } finally {
                 vista.mostrarCargando(false)
             }

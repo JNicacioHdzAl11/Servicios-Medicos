@@ -5,11 +5,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.servicios_medicos.R
 import com.example.servicios_medicos.Data.dataMedicamentoJN
+import com.example.servicios_medicos.R
 
 class clsMedicamentoRecetaAdaptador(
-    private var listaMedicamentos: List<dataMedicamentoJN> = emptyList()
+    private var listaMedicamentos: List<dataMedicamentoJN>
 ) : RecyclerView.Adapter<clsMedicamentoRecetaAdaptador.MedicamentoViewHolder>() {
 
     class MedicamentoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -23,13 +23,14 @@ class clsMedicamentoRecetaAdaptador(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MedicamentoViewHolder {
-        val vista = LayoutInflater.from(parent.context)
+        val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_medicamento_receta, parent, false)
-        return MedicamentoViewHolder(vista)
+        return MedicamentoViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: MedicamentoViewHolder, position: Int) {
         val med = listaMedicamentos[position]
+
         holder.txtNombreMedicamento.text = med.nombre
         holder.txtConcentracion.text = med.concentracion
         holder.txtCantidad.text = med.dosis
@@ -39,7 +40,9 @@ class clsMedicamentoRecetaAdaptador(
         holder.txtDuracion.text = med.duracion
     }
 
-    override fun getItemCount(): Int = listaMedicamentos.size
+    override fun getItemCount(): Int {
+        return listaMedicamentos.size
+    }
 
     fun actualizarLista(nuevaLista: List<dataMedicamentoJN>) {
         listaMedicamentos = nuevaLista
