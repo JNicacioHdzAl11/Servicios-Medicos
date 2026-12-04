@@ -6,7 +6,7 @@
     <string name="login_cd_logo">Logotipo de Servicios Médicos de la UTHH</string>
     <string name="login_titulo_app">Salud Campus UTHH</string>
     <string name="login_subtitulo_app">Cuidamos de nuestra comunidad universitaria</string>
-    <string name="login_titulo">Bienvenida de nuevo</string>
+    <string name="login_titulo">Bienvenid@ de nuevo</string>
     <string name="login_subtitulo">Accede al portal de enfermería de tu universidad</string>
     <string name="login_label_correo">Matrícula o correo institucional</string>
     <string name="login_hint_correo">20230351</string>

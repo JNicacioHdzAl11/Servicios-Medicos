@@ -559,9 +559,7 @@
                         android:textSize="15sp"
                         android:textStyle="bold"
                         app:cornerRadius="12dp"
-                        app:icon="@drawable/ic_flecha_izquierda"
-                        app:iconGravity="textStart"
-                        app:iconPadding="8dp"
+
                         app:iconTint="@color/color_fondo"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"

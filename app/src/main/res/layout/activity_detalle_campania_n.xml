@@ -47,21 +47,10 @@
             android:textSize="22sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnCompartir"
             app:layout_constraintStart_toEndOf="@id/btnRegresar"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageButton
-            android:id="@+id/btnCompartir"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/detalle_campania_cd_compartir"
-            android:src="@drawable/ic_compartir"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/color_enlace" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -95,18 +84,47 @@
             android:paddingStart="24dp"
             android:paddingTop="24dp">
 
+            <!-- Imagen de la campaña (misma que en la web; oculta si no tiene) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardImagenCampania"
+                style="@style/Widget.Material3.CardView.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/color_fondo_azul_claro"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:layout_constraintDimensionRatio="H,340:158"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeColor="@color/color_borde"
+                app:strokeWidth="1dp"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:id="@+id/imgCampania"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/detalle_campania_cd_imagen"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/ic_campania" />
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Encabezado de la campaña -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardEncabezadoCampania"
                 style="@style/Widget.Material3.CardView.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 app:cardBackgroundColor="@color/color_fondo_azul_claro"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardImagenCampania"
+                app:layout_goneMarginTop="0dp"
                 app:strokeColor="@color/color_fondo_azul_claro"
                 app:strokeWidth="1dp">
 
@@ -436,16 +454,7 @@
                 app:layout_constraintTop_toBottomOf="@id/txtDespuesAplicacionTitulo"
                 tools:text="Permanece en observación el tiempo indicado y sigue las recomendaciones del personal." />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnDescargarInfografia"
-                style="@style/SaludCampus.BotonContorno"
-                android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginTop="24dp"
-                android:text="@string/detalle_campania_descargar"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDespuesAplicacion" />
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

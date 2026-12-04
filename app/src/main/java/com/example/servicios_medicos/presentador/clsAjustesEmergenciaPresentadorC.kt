@@ -107,10 +107,10 @@ class clsAjustesEmergenciaPresentadorC(
 
         val telefonoLimpio = telefono.trim()
 
-        if (!Regex("^\\+?[0-9]{10,15}$").matches(telefonoLimpio)) {
+        if (!Regex("^[0-9]{10}$").matches(telefonoLimpio)) {
 
             vista.mostrarError(
-                "El teléfono debe contener entre 10 y 15 dígitos"
+                "El teléfono debe contener exactamente 10 dígitos"
             )
 
             return

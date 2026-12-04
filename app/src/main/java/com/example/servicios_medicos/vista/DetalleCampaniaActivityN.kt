@@ -1,10 +1,11 @@
 package com.example.servicios_medicos.vista
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
+import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -18,13 +19,21 @@ import com.example.servicios_medicos.R
 import com.example.servicios_medicos.adaptador.clsRequisitosAdaptadorJN
 import com.example.servicios_medicos.Data.dataDetalleCampaniaJN
 import com.example.servicios_medicos.presentador.clsDetalleCampaniaPresentadorN
-import com.google.android.material.button.MaterialButton
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 
 class DetalleCampaniaActivityN : AppCompatActivity() {
 
     private lateinit var btnRegresar: ImageButton
+
+    private lateinit var cardImagenCampania: MaterialCardView
+    private lateinit var imgCampania: ImageView
 
     private lateinit var txtCategoria: TextView
     private lateinit var txtNombreCampania: TextView
@@ -41,7 +50,6 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
     private lateinit var txtAntesAcudir: TextView
     private lateinit var txtDespuesAplicacion: TextView
-    private lateinit var btnDescargarInfografia: MaterialButton
 
     private lateinit var presentador: clsDetalleCampaniaPresentadorN
     private var campaniaActual: dataDetalleCampaniaJN? = null
@@ -61,6 +69,9 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
         btnRegresar = findViewById(R.id.btnRegresar)
 
+        cardImagenCampania = findViewById(R.id.cardImagenCampania)
+        imgCampania = findViewById(R.id.imgCampania)
+
         txtCategoria = findViewById(R.id.txtCategoria)
         txtNombreCampania = findViewById(R.id.txtNombreCampania)
         txtLema = findViewById(R.id.txtLema)
@@ -78,7 +89,6 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
         txtAntesAcudir = findViewById(R.id.txtAntesAcudir)
         txtDespuesAplicacion = findViewById(R.id.txtDespuesAplicacion)
-        btnDescargarInfografia = findViewById(R.id.btnDescargarInfografia)
 
 
 
@@ -107,27 +117,12 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
 
 
 
-        btnDescargarInfografia.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val url = campaniaActual?.infografiaUrl
-                if (!url.isNullOrBlank()) {
-                    val intentUrl = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                    startActivity(intentUrl)
-                } else {
-                    Toast.makeText(
-                        this@DetalleCampaniaActivityN,
-                        "Esta campaña no tiene infografía adjunta",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-        })
+
 
 
     }
 
     fun mostrarCargando(cargando: Boolean) {
-        btnDescargarInfografia.isEnabled = !cargando
     }
 
     fun mostrarDetalleCampania(detalle: dataDetalleCampaniaJN) {
@@ -138,6 +133,8 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
         txtCategoria.text = "$categoriaTexto · $anio"
 
         txtNombreCampania.text = detalle.titulo
+
+        cargarImagenCampania(detalle.imagenUrl)
 
         if (!detalle.lema.isNullOrBlank()) {
             txtLema.text = detalle.lema
@@ -169,12 +166,42 @@ class DetalleCampaniaActivityN : AppCompatActivity() {
             "Sigue las indicaciones del personal médico."
         }
 
-        val urlInfografia = if (!detalle.infografiaUrl.isNullOrBlank()) detalle.infografiaUrl else detalle.imagenUrl
-        if (detalle.infografiaUrl.isNullOrBlank()) {
-            btnDescargarInfografia.visibility = View.GONE
-        } else {
-            btnDescargarInfografia.visibility = View.VISIBLE
+
+    }
+
+    private fun cargarImagenCampania(url: String?) {
+        if (url.isNullOrBlank()) {
+            Glide.with(this).clear(imgCampania)
+            cardImagenCampania.visibility = View.GONE
+            return
         }
+
+        cardImagenCampania.visibility = View.VISIBLE
+        Glide.with(this)
+            .load(url)
+            .centerCrop()
+            .listener(object : RequestListener<Drawable> {
+                override fun onLoadFailed(
+                    e: GlideException?,
+                    model: Any?,
+                    target: Target<Drawable>,
+                    isFirstResource: Boolean
+                ): Boolean {
+                    cardImagenCampania.visibility = View.GONE
+                    return false
+                }
+
+                override fun onResourceReady(
+                    resource: Drawable,
+                    model: Any,
+                    target: Target<Drawable>?,
+                    dataSource: DataSource,
+                    isFirstResource: Boolean
+                ): Boolean {
+                    return false
+                }
+            })
+            .into(imgCampania)
     }
 
     private fun cargarEtiquetas(etiquetas: List<String>) {

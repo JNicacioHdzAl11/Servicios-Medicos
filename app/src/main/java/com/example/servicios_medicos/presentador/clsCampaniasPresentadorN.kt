@@ -1,7 +1,7 @@
 package com.example.servicios_medicos.presentador
 
-import com.example.servicios_medicos.modelo.clsCampaniasModeloN
 import com.example.servicios_medicos.Data.dataCampaniaJN
+import com.example.servicios_medicos.modelo.clsCampaniasModeloN
 import com.example.servicios_medicos.vista.campanias_jn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,9 +19,14 @@ class clsCampaniasPresentadorN(private val vista: campanias_jn) {
                 val listaCompleta = resultado?.data
 
                 if (respuesta.isSuccessful && resultado != null && resultado.status && listaCompleta != null) {
-                    val destacada: dataCampaniaJN? = if (listaCompleta.isNotEmpty()) listaCompleta[0] else null
-                    val secundarias: List<dataCampaniaJN> = if (listaCompleta.size > 1) {
-                        listaCompleta.subList(1, listaCompleta.size)
+                    val listaOrdenada = listaCompleta.sortedWith(
+                        compareByDescending<dataCampaniaJN> { it.fechaInicio }
+                            .thenByDescending { it.idCampania }
+                    )
+
+                    val destacada: dataCampaniaJN? = if (listaOrdenada.isNotEmpty()) listaOrdenada[0] else null
+                    val secundarias: List<dataCampaniaJN> = if (listaOrdenada.size > 1) {
+                        listaOrdenada.subList(1, listaOrdenada.size)
                     } else {
                         emptyList()
                     }
